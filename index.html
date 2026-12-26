@@ -76,6 +76,16 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 @media(max-width:850px){.employee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.employee-grid{grid-template-columns:1fr}.employee-card{min-height:210px}.employee-detail{padding:18px}}
 
+
+.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.package-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:330px}
+.package-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.package-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#eeeaff,#dce8ff);color:#7450dc;font-size:23px;border:1px solid #fff}
+.package-card h3{margin:0}.package-card p{margin:0}.package-card ul{padding-left:20px;line-height:1.75;color:#4f6080;flex:1}
+.package-cta{margin-top:auto}.package-detail{margin-top:26px;padding:26px}.package-detail ul{padding-left:22px;line-height:1.8;color:#465879}.package-footnote{margin-top:24px}
+@media(max-width:850px){.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.package-grid{grid-template-columns:1fr}.package-card{min-height:unset}.package-detail{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -156,7 +166,26 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 </section>
 <div class="empty employee-note">Фото AI-сотрудников будут добавлены отдельными файлами в едином визуальном стиле. Сейчас здесь стоят временные обозначения ролей, а не готовые портреты.</div>
 </section>
-<section class="page" id="packages"><div class="eyebrow">VISSO / Packages</div><h1>Packages</h1><p class="page-intro">Готовые комбинации инструментов и услуг под конкретные бизнес-сценарии.</p><div class="empty">Состав пакетов, цены и условия будут опубликованы после формирования реальных предложений.</div></section>
+<section class="page" id="packages">
+<div class="eyebrow">VISSO / AI Teams</div><h1>AI-команды для бизнеса</h1>
+<p class="page-intro">Готовые составы цифровых специалистов под задачи компании. Выберите команду, изучите роли и отправьте запрос на подбор и подключение.</p>
+<div class="grid package-grid" style="margin-top:32px">
+<article class="tile package-card"><div class="package-top"><span class="package-icon">↗</span><span class="market-meta">SALES TEAM</span></div><h3>Команда продаж</h3><p>Для обработки обращений, квалификации лидов и поддержки менеджеров.</p><ul><li>AI Sales Manager</li><li>Lead Qualification Agent</li><li>Customer Support Agent</li></ul><button class="btn primary package-cta" data-package="sales">Выбрать команду</button></article>
+<article class="tile package-card"><div class="package-top"><span class="package-icon">⌁</span><span class="market-meta">GROWTH TEAM</span></div><h3>Маркетинг и рост</h3><p>Для стратегии, контента, социальных сетей и поискового продвижения.</p><ul><li>Marketing Strategist</li><li>Content Creator</li><li>SMM Manager</li><li>SEO Specialist</li></ul><button class="btn primary package-cta" data-package="growth">Выбрать команду</button></article>
+<article class="tile package-card"><div class="package-top"><span class="package-icon">⌕</span><span class="market-meta">ANALYTICS TEAM</span></div><h3>Аналитика и решения</h3><p>Для исследований, финансовых сводок и поддержки управленческих решений.</p><ul><li>Research Analyst</li><li>Finance Analyst</li><li>Project Coordinator</li></ul><button class="btn primary package-cta" data-package="analytics">Выбрать команду</button></article>
+<article class="tile package-card"><div class="package-top"><span class="package-icon">✧</span><span class="market-meta">CREATIVE TEAM</span></div><h3>Креативная команда</h3><p>Для единого контент-процесса и подготовки материалов для бренда.</p><ul><li>Content Creator</li><li>Marketing Strategist</li><li>Design / Video workflow</li></ul><button class="btn primary package-cta" data-package="creative">Выбрать команду</button></article>
+<article class="tile package-card"><div class="package-top"><span class="package-icon">⌘</span><span class="market-meta">OPERATIONS TEAM</span></div><h3>Операционная команда</h3><p>Для координации задач, подбора персонала и контроля процессов.</p><ul><li>Project Coordinator</li><li>HR Recruiter</li><li>Customer Support Agent</li></ul><button class="btn primary package-cta" data-package="operations">Выбрать команду</button></article>
+<article class="tile package-card"><div class="package-top"><span class="package-icon">⌘</span><span class="market-meta">INTEGRATION TEAM</span></div><h3>Интеграции и автоматизация</h3><p>Для проектирования связей между CRM, каналами и внутренними системами.</p><ul><li>Integration Specialist</li><li>AI Sales Manager</li><li>Project Coordinator</li></ul><button class="btn primary package-cta" data-package="integration">Выбрать команду</button></article>
+</div>
+<section class="service-detail package-detail" id="packageDetail" hidden aria-live="polite">
+<button class="detail-close" id="packageDetailClose" type="button">← Ко всем командам</button>
+<div class="eyebrow" id="packageCategory">VISSO / AI TEAM</div><h2 id="packageTitle"></h2><p id="packageDescription"></p>
+<h3>Состав команды</h3><ul id="packageRoles"></ul>
+<p class="status-note">Это проектный состав ролей. Перед запуском согласуются сценарии, источники данных, разрешения, интеграции и критерии результата. Команда пока не исполняет задачи автономно.</p>
+<button class="btn primary" id="packageRequest">Обсудить подключение команды</button>
+</section>
+<div class="empty package-footnote">Пакеты пока без публичных цен: стоимость и сроки зависят от интеграций, объёма задач и требований к проверке человеком.</div>
+</section>
 <section class="page" id="studio"><div class="eyebrow">VISSO / Creative Studio</div><h1>Creative Studio</h1><p class="page-intro">Творческие инструменты для создания визуального контента, видео и аудио.</p><div class="grid" style="margin-top:32px"><div class="tile"><div class="icon">◈</div><h3>Design</h3><p>Визуальные материалы, брендинг и цифровой дизайн.</p></div><div class="tile"><div class="icon">▷</div><h3>Video</h3><p>Видеоконтент, рекламные ролики и монтаж.</p></div><div class="tile"><div class="icon">♫</div><h3>Sound</h3><p>Голос, аудиоматериалы и звуковое оформление.</p></div></div><div class="empty">Инструменты редакторов будут включаться по мере интеграции реальных сервисов.</div></section>
 <section class="page" id="integrations"><div class="eyebrow">VISSO / Integration Center</div><h1>Integration Center</h1><p class="page-intro">Подключайте привычные системы к единому рабочему пространству. Карточка сервиса не означает, что интеграция уже активна.</p><div class="grid" style="margin-top:32px"><div class="tile"><h3>Telegram</h3><p>Мессенджер и уведомления · планируется</p></div><div class="tile"><h3>Bitrix24</h3><p>CRM и бизнес-процессы · планируется</p></div><div class="tile"><h3>Yandex</h3><p>Сервисы экосистемы · планируется</p></div><div class="tile"><h3>amoCRM</h3><p>Работа с клиентами · планируется</p></div><div class="tile"><h3>API / Webhook</h3><p>Связь с внешними системами · планируется</p></div><div class="tile"><h3>VK / Email / Sheets</h3><p>Каналы и рабочие данные · планируется</p></div></div><div class="empty">Подключение появится после реализации безопасной авторизации, проверки соединения и управления разрешениями.</div></section>
 <section class="page" id="cabinet"><div class="eyebrow">VISSO / Personal Cabinet</div><h1>Personal Cabinet</h1><p class="page-intro">Личное пространство для заказов, сервисов, интеграций и настроек аккаунта.</p><div class="empty">Личный кабинет появится после подключения авторизации и серверного хранения данных. Сейчас вход и оплата не имитируются.</div></section>
@@ -168,6 +197,39 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-route]');
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileNav').classList.toggle('open'));
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
 
+
+
+const packageProfiles={
+ sales:{category:"SALES TEAM / КОМАНДА ПРОДАЖ",title:"Команда продаж",description:"Сценарий: входящий запрос → квалификация → подготовка ответа → передача менеджеру.",roles:["AI Sales Manager — ведёт карточку обращения и готовит следующий шаг","Lead Qualification Agent — оценивает соответствие критериям и приоритет","Customer Support Agent — помогает с типовыми вопросами и эскалацией"]},
+ growth:{category:"GROWTH TEAM / МАРКЕТИНГ",title:"Маркетинг и рост",description:"Сценарий: исследование аудитории → стратегия → контент → публикационный план → измерение.",roles:["Marketing Strategist — позиционирование и гипотезы","Content Creator — тексты и контент-план","SMM Manager — календарь и форматы социальных сетей","SEO Specialist — поисковая структура и рекомендации"]},
+ analytics:{category:"ANALYTICS TEAM / АНАЛИТИКА",title:"Аналитика и решения",description:"Сценарий: сбор исходных данных → исследование → сводка → управленческие вопросы и действия.",roles:["Research Analyst — источники, факты и выводы","Finance Analyst — план-факт и финансовые сводки","Project Coordinator — задачи, риски и контроль статусов"]},
+ creative:{category:"CREATIVE TEAM / КРЕАТИВ",title:"Креативная команда",description:"Сценарий: бриф → концепция → контент → материалы для согласования и производства.",roles:["Content Creator — тексты и сценарии","Marketing Strategist — аудитория и сообщение бренда","Design / Video workflow — творческие задачи, требующие отдельного производственного инструмента"]},
+ operations:{category:"OPERATIONS TEAM / ОПЕРАЦИИ",title:"Операционная команда",description:"Сценарий: планирование → распределение задач → координация людей → контроль обращений.",roles:["Project Coordinator — план и статусы","HR Recruiter — структура подбора и критерии","Customer Support Agent — классификация обращений"]},
+ integration:{category:"INTEGRATION TEAM / АВТОМАТИЗАЦИЯ",title:"Интеграции и автоматизация",description:"Сценарий: карта систем → схема обмена → настройка разрешений → тестирование и мониторинг.",roles:["Integration Specialist — API, события и безопасное подключение","AI Sales Manager — бизнес-сценарий обработки запросов","Project Coordinator — план внедрения и критерии готовности"]}
+};
+let selectedPackage=null;
+document.querySelectorAll("[data-package]").forEach(btn=>btn.addEventListener("click",()=>{
+ selectedPackage=packageProfiles[btn.dataset.package];if(!selectedPackage)return;
+ document.getElementById("packageCategory").textContent=selectedPackage.category;
+ document.getElementById("packageTitle").textContent=selectedPackage.title;
+ document.getElementById("packageDescription").textContent=selectedPackage.description;
+ const ul=document.getElementById("packageRoles");ul.replaceChildren();
+ selectedPackage.roles.forEach(role=>{const li=document.createElement("li");li.textContent=role;ul.append(li);});
+ document.querySelector(".package-grid").hidden=true;document.querySelector(".package-footnote").hidden=true;
+ document.getElementById("packageDetail").hidden=false;
+}));
+function closePackageDetail(){
+ document.getElementById("packageDetail").hidden=true;document.querySelector(".package-grid").hidden=false;document.querySelector(".package-footnote").hidden=false;
+}
+document.getElementById("packageDetailClose").addEventListener("click",closePackageDetail);
+document.getElementById("packageRequest").addEventListener("click",()=>{
+ if(!selectedPackage)return;
+ route("marketplace");
+ const task=document.getElementById("requestTask");
+ if(task)task.value="Интересует подключение пакета VISSO: "+selectedPackage.title+". Прошу обсудить состав, интеграции, сроки и стоимость.";
+ const feedback=document.getElementById("requestFeedback");
+ if(feedback)feedback.textContent="Пакет выбран. Заполните имя и контакт, затем отправьте запрос.";
+});
 
 const employeeProfiles={
  sales:{category:"SALES / ПРОДАЖИ",title:"AI Sales Manager",description:"Помогает команде обрабатывать входящие запросы и поддерживать порядок в воронке продаж.",tasks:["Классифицировать обращение и извлекать потребность клиента","Подготавливать персональный черновик ответа","Формировать краткую сводку по сделке и следующий рекомендуемый шаг","Передавать решение менеджеру для подтверждения"]},
