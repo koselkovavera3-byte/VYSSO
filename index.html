@@ -884,6 +884,7 @@ async function loadMyTeams(){
    const task=["Повторный запрос по сохранённой AI-команде VISSO: "+team.name+".","Состав команды:",...(team.employee_ids||[]).map((id,index)=>(index+1)+". "+(titles.get(id)||id)),team.goal?"Главная задача: "+team.goal:"","Прошу обсудить подключение, текущую конфигурацию, сроки и стоимость."].filter(Boolean).join("\n");
    route("marketplace");const field=document.getElementById("requestTask");if(field)field.value=task;
    const feedback=document.getElementById("requestFeedback");if(feedback)feedback.textContent="Состав сохранённой команды добавлен в заявку. Заполните имя и контакт.";
+   showRequestForm();
   });
   const remove=document.createElement("button");remove.type="button";remove.className="btn";remove.textContent="Удалить";
   remove.addEventListener("click",async()=>{
