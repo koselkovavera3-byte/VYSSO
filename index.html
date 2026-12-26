@@ -761,11 +761,12 @@ function setSessionView(session){
 }
 async function loadMyTeams(){
  teamsList.textContent="Загружаем сохранённые команды…";
- const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"list"}});
- if(error||!data?.ok){teamsList.textContent=data?.error||error?.message||"Не удалось загрузить команды.";return;}
- const teams=data.teams||[];
- if(!teams.length){teamsList.innerHTML='<div class="saved-team-empty">У вас пока нет сохранённых команд. Соберите первую в разделе «Маркетплейс».</div>';return;}
- teamsList.replaceChildren();
+ try{
+  const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"list"}});
+  if(error||!data?.ok)throw new Error(data?.error||error?.message||"Не удалось загрузить команды.");
+  const teams=data.teams||[];
+  if(!teams.length){teamsList.innerHTML='<div class="saved-team-empty">У вас пока нет сохранённых команд. Соберите первую в разделе «Маркетплейс».</div>';return true;}
+  teamsList.replaceChildren();
  const titles=new Map([...document.querySelectorAll(".employee-card")].map(card=>[card.dataset.employee,card.querySelector("h3")?.textContent||card.dataset.employee]));
  teams.forEach(team=>{
   const card=document.createElement("article");card.className="saved-team-card";
@@ -791,14 +792,20 @@ async function loadMyTeams(){
    try{
     const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"delete",id:team.id}});
     if(error||!data?.ok)throw new Error(data?.error||error?.message||"Не удалось удалить команду.");
-    await loadMyTeams();
+    const refreshed=await loadMyTeams();
+    if(!refreshed)teamsList.dataset.notice="Команда удалена, но список не удалось обновить. Повторите загрузку раздела.";
    }catch(error){
     remove.disabled=false;remove.textContent="Удалить";
     meta.textContent=(error instanceof Error?error.message:"Не удалось удалить команду.")+" Команда осталась в списке.";
    }
   });
   actions.append(edit,repeat,remove);card.append(title,roles,goal,meta,actions);teamsList.append(card);
- });
+  });
+  return true;
+ }catch(error){
+  teamsList.textContent=(error instanceof Error?error.message:"Не удалось загрузить сохранённые команды.")+" Обновите раздел или попробуйте позже.";
+  return false;
+ }
 }
 window.addEventListener("visso-team-save",async(event)=>{
  const detail=event.detail||{};
