@@ -723,6 +723,7 @@ document.getElementById("requestForm").addEventListener("submit",async event=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||"Не удалось отправить запрос. Попробуйте позже.");
   feedback.textContent="Заявка отправлена и сохранена. Номер: "+result.request_id+". Мы свяжемся с вами по указанному контакту.";
+  window.dispatchEvent(new CustomEvent("visso-inquiry-created"));
   form.reset();
  }catch(error){
   feedback.textContent=error instanceof Error?error.message:"Ошибка отправки. Попробуйте позже.";
@@ -885,6 +886,9 @@ async function loadAdminInquiries(){
   list.textContent="Панель владельца пока недоступна. "+(error instanceof Error?error.message:"Проверьте соединение и попробуйте ещё раз.");
  }
 }
+window.addEventListener("visso-inquiry-created",()=>{
+ if(vissoAccessToken)loadMyInquiries();
+});
 async function loadMyInquiries(){
  inquiryList.textContent="Загружаем заявки…";
  try{
