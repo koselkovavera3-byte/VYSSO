@@ -219,6 +219,18 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 <button class="tile employee-card" data-employee="script" data-group="creative" data-search="script creative creative · сценарии сценарист пишет сценарии рекламных роликов, презентаций и коротких видео. scriptwriter сценарист"><span class="employee-avatar avatar-b">CW</span><span class="market-meta">CREATIVE · СЦЕНАРИИ</span><h3>Сценарист</h3><p>Пишет сценарии рекламных роликов, презентаций и коротких видео.</p><span class="card-action">Профиль роли <b>↗</b></span></button>
 <button class="tile employee-card" data-employee="sound" data-group="creative" data-search="sound creative creative · sound продюсер аудиоконтента готовит идеи аудиорекламы, тексты озвучки и задания на звук. audio sound озвучка"><span class="employee-avatar avatar-c">AP</span><span class="market-meta">CREATIVE · SOUND</span><h3>Продюсер аудиоконтента</h3><p>Готовит идеи аудиорекламы, тексты озвучки и задания на звук.</p><span class="card-action">Профиль роли <b>↗</b></span></button>
 <button class="tile employee-card" data-employee="presentation" data-group="creative" data-search="presentation designer презентации слайды pitch deck"><span class="employee-avatar avatar-e">PD</span><span class="market-meta">CREATIVE · ПРЕЗЕНТАЦИИ</span><h3>Дизайнер презентаций</h3><p>Структурирует историю презентации, предлагает композицию слайдов и готовит требования к визуалам.</p><span class="card-action">Профиль роли <b>↗</b></span></button></div>
+<p class="market-empty" id="employeeEmpty" hidden>По вашему запросу сотрудников не найдено. Измените поиск или фильтр.</p>
+<section class="service-detail employee-detail" id="employeeDetail" hidden aria-live="polite">
+ <button class="detail-close" id="employeeDetailClose" type="button">← Ко всем сотрудникам</button>
+ <div class="eyebrow" id="employeeDetailCategory">VISSO / AI EMPLOYEE</div>
+ <h2 id="employeeDetailTitle"></h2>
+ <p class="detail-description" id="employeeDetailDescription"></p>
+ <h3>Задачи и зона ответственности</h3>
+ <ul id="employeeDetailTasks"></ul>
+ <p class="status-note">Профиль описывает роль и предполагаемый результат. Выполнение задач AI-сотрудником и доступ к внешним системам требуют отдельного подключения и проверки.</p>
+ <button class="btn primary" id="employeeRequest" type="button">Запросить подключение сотрудника</button>
+</section>
+<div class="empty employee-note">Выберите роль, чтобы посмотреть задачи, входные данные и ожидаемый результат. Сейчас каталог демонстрирует специализации, а не запущенных автономных исполнителей.</div>
 </section>
 <section class="page" id="packages">
 <div class="eyebrow">VISSO / AI Teams</div><h1>AI-команды для бизнеса</h1>
