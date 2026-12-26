@@ -88,6 +88,7 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 
 
 .auth-layout{max-width:760px;margin:34px auto;display:grid;grid-template-columns:1fr;gap:18px}.auth-card{background:#ffffffd9;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}.auth-tabs{display:flex;gap:10px;margin-bottom:24px}.auth-form{display:grid;gap:10px}.auth-form label{font-size:13px;font-weight:700;color:#52677d;margin-top:8px}.auth-form input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f8fbfe;color:var(--ink);font:inherit;outline:none}.auth-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9dc8e833}.auth-form .btn{margin-top:12px}.auth-link{border:0;background:none;color:#376f99;text-decoration:underline;cursor:pointer;padding:8px}.auth-feedback{min-height:24px;color:var(--muted);font-size:13px;margin:16px 0 0}.auth-account h2{overflow-wrap:anywhere}.auth-note{max-width:760px;margin:0 auto 30px}@media(max-width:600px){.auth-card{padding:20px}.auth-tabs .btn{flex:1}}
+.inquiry-list{display:grid;gap:12px;margin:20px 0}.inquiry-item{padding:16px;border:1px solid var(--line);border-radius:16px;background:#f7fbff}.inquiry-item strong{display:block;margin-bottom:6px;color:var(--ink)}.inquiry-item p{margin:6px 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.inquiry-meta{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -274,7 +275,8 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
  </div>
  <div class="auth-card auth-account" id="accountPanel" hidden>
   <div class="eyebrow">ВАШ АККАУНТ</div><h2 id="accountEmail"></h2>
-  <p class="page-intro">Вы вошли в VISSO. Персональные заявки и история заказов будут подключены следующим этапом.</p>
+  <p class="page-intro">Ваши обращения, отправленные после входа в аккаунт.</p>
+  <div id="myInquiries" class="inquiry-list" aria-live="polite"><p class="auth-feedback">Загружаем ваши заявки…</p></div>
   <button class="btn" id="signOut" type="button">Выйти из аккаунта</button>
  </div>
 </div>
@@ -522,6 +524,9 @@ marketGrid.addEventListener("click",event=>{
 document.getElementById("detailClose").addEventListener("click",()=>{
  detail.hidden=true;catalogNotice.hidden=false;marketGrid.hidden=false;document.querySelector(".market-tools").hidden=false;filterMarket();marketGrid.scrollIntoView({behavior:"smooth",block:"start"});
 });
+let vissoAccessToken=null;
+window.addEventListener("visso-session-change",event=>{vissoAccessToken=event.detail?.accessToken||null;});
+
 document.getElementById("requestForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const form=event.currentTarget;if(!form.reportValidity())return;
@@ -537,7 +542,7 @@ document.getElementById("requestForm").addEventListener("submit",async event=>{
  try{
   const response=await fetch("https://sneektiqtnkkvpshgths.supabase.co/functions/v1/visso-intake",{
    method:"POST",
-   headers:{"Content-Type":"application/json","apikey":"sb_publishable_aVDpWdQEq89S6WwVRbUb0A_E_8HmGJH"},
+   headers:{"Content-Type":"application/json","apikey":"sb_publishable_aVDpWdQEq89S6WwVRbUb0A_E_8HmGJH",...(vissoAccessToken?{"Authorization":"Bearer "+vissoAccessToken}:{})},
    body:JSON.stringify(payload)
   });
   const result=await response.json().catch(()=>({}));
@@ -559,6 +564,36 @@ const supabase = createClient("https://sneektiqtnkkvpshgths.supabase.co", "sb_pu
 const form=document.getElementById("authForm"), feedback=document.getElementById("authFeedback");
 const submit=document.getElementById("authSubmit"), loginPanel=document.getElementById("authPanel"), accountPanel=document.getElementById("accountPanel");
 let mode="login";
+const inquiryList=document.getElementById("myInquiries");
+function setSessionView(session){
+ const user=session?.user;
+ loginPanel.hidden=!!user;accountPanel.hidden=!user;
+ vissoAccessToken=session?.access_token||null;
+ window.dispatchEvent(new CustomEvent("visso-session-change",{detail:{accessToken:vissoAccessToken}}));
+ if(user){
+  document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
+  setTimeout(()=>loadMyInquiries(),0);
+ }else{
+  inquiryList.replaceChildren();
+ }
+}
+async function loadMyInquiries(){
+ inquiryList.textContent="Загружаем заявки…";
+ const {data,error}=await supabase.from("visso_inquiries")
+  .select("id,task,source,status,created_at")
+  .order("created_at",{ascending:false}).limit(50);
+ if(error){inquiryList.textContent="Не удалось загрузить заявки. "+error.message;return;}
+ if(!data?.length){inquiryList.textContent="Пока нет заявок, отправленных из вашего аккаунта. Новые обращения после входа будут отображаться здесь.";return;}
+ inquiryList.replaceChildren();
+ const statusNames={new:"Новая",in_progress:"В работе",completed:"Завершена",spam:"Отклонена"};
+ for(const item of data){
+  const card=document.createElement("article");card.className="inquiry-item";
+  const title=document.createElement("strong");title.textContent=item.task||"Запрос без описания";
+  const status=document.createElement("p");status.textContent="Статус: "+(statusNames[item.status]||"Неизвестен");
+  const meta=document.createElement("div");meta.className="inquiry-meta";meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":"Сайт");
+  card.append(title,status,meta);inquiryList.append(card);
+ }
+}
 function setMode(next){
  mode=next;
  document.querySelectorAll("[data-auth-tab]").forEach(b=>{const active=b.dataset.authTab===mode;b.classList.toggle("primary",active);});
@@ -594,14 +629,9 @@ document.getElementById("forgotPassword").addEventListener("click",async()=>{
 document.getElementById("signOut").addEventListener("click",async()=>{
  const {error}=await supabase.auth.signOut();feedback.textContent=error?error.message:"Вы вышли из аккаунта.";
 });
-supabase.auth.onAuthStateChange((_event,session)=>{
- const user=session?.user;
- loginPanel.hidden=!!user;accountPanel.hidden=!user;
- if(user)document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
-});
+supabase.auth.onAuthStateChange((_event,session)=>setSessionView(session));
 const {data:{session}}=await supabase.auth.getSession();
-loginPanel.hidden=!!session;accountPanel.hidden=!session;
-if(session)document.getElementById("accountEmail").textContent=session.user.email||"Аккаунт VISSO";
+setSessionView(session);
 setMode("login");
 </script>
 </body></html>
