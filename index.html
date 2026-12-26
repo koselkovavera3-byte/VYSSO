@@ -138,13 +138,14 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 <div class="band"><div><h2>Ваш бизнес. Ваш цифровой контур.</h2><p>Начните с одной задачи и расширяйте систему по мере роста.</p></div><button class="btn primary" data-route="marketplace">Перейти в Marketplace ↗</button></div></section>
 <section class="page" id="marketplace"><div class="eyebrow">VISSO / Marketplace</div><h1>Marketplace</h1><p class="page-intro">Выберите направление, откройте карточку решения и подготовьте запрос. Сейчас в каталоге представлены демонстрационные категории, а не опубликованные к продаже продукты.</p><div class="market-tools"><label class="search-wrap"><span>⌕</span><input id="marketSearch" type="search" placeholder="Найти решение..." aria-label="Поиск по каталогу"></label><div class="market-filters" role="group" aria-label="Фильтр каталога"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="ai">AI и автоматизация</button><button class="filter" data-filter="digital">Digital-услуги</button><button class="filter" data-filter="tools">Инструменты</button></div></div><div class="grid market-grid" id="marketGrid"><button class="tile market-card" data-service="ai-sales" data-category="ai"><span class="market-meta">AI / AUTOMATION</span><span class="icon">✧</span><h3>AI Sales Assistant</h3><p>Помощь с первичной обработкой обращений и подготовкой ответов.</p><span class="card-action">Подробнее <b>↗</b></span></button><button class="tile market-card" data-service="ai-research" data-category="ai"><span class="market-meta">AI / AUTOMATION</span><span class="icon">◉</span><h3>Аналитик исследований (Research Analyst)</h3><p>Сбор, анализ и структурирование информации для бизнеса.</p><span class="card-action">Подробнее <b>↗</b></span></button><button class="tile market-card" data-service="web" data-category="digital"><span class="market-meta">DIGITAL SERVICES</span><span class="icon">◈</span><h3>Website Studio</h3><p>Проектирование и создание адаптивных сайтов для бизнеса.</p><span class="card-action">Подробнее <b>↗</b></span></button><button class="tile market-card" data-service="brand" data-category="digital"><span class="market-meta">DIGITAL SERVICES</span><span class="icon">◇</span><h3>Brand & Design</h3><p>Визуальная система бренда и цифровые материалы.</p><span class="card-action">Подробнее <b>↗</b></span></button><button class="tile market-card" data-service="video" data-category="tools"><span class="market-meta">CREATIVE TOOLS</span><span class="icon">▷</span><h3>Video Studio</h3><p>Подготовка рекламных видео и короткого контента.</p><span class="card-action">Подробнее <b>↗</b></span></button><button class="tile market-card" data-service="integrations" data-category="tools"><span class="market-meta">BUSINESS TOOLS</span><span class="icon">⌘</span><h3>Integration Setup</h3><p>Проектирование подключений CRM, мессенджеров и API.</p><span class="card-action">Подробнее <b>↗</b></span></button></div><p class="market-empty" id="marketEmpty" hidden>По вашему запросу ничего не найдено. Измените поиск или фильтр.</p><section class="service-detail" id="serviceDetail" hidden aria-live="polite"><button class="detail-close" id="detailClose" type="button">← Назад к каталогу</button><div class="eyebrow" id="detailCategory">VISSO / SERVICE</div><h2 id="detailTitle"></h2><p class="detail-description" id="detailDescription"></p><div class="detail-columns"><div><h3>Что входит</h3><ul id="detailIncludes"></ul></div><div><h3>Статус</h3><p class="status-note">Демонстрационная карточка. Стоимость, сроки и доступность подтверждаются отдельно до оформления заказа.</p></div></div><form class="request-form" id="requestForm"><h3>Подготовить запрос</h3><p>Заполните контакты и задачу. Запрос будет отправлен в защищённую серверную функцию VISSO и сохранён в закрытой базе заявок.</p><label for="requestName">Имя</label><input id="requestName" name="name" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться"><label for="requestContact">Контакт для ответа</label><input id="requestContact" name="contact" required maxlength="120" placeholder="Телефон, email или Telegram"><label for="requestTask">Кратко опишите задачу</label><textarea id="requestTask" name="task" rows="3" maxlength="1200" placeholder="Что нужно сделать?"></textarea><button class="btn primary" type="submit">Отправить запрос</button><p class="request-feedback" id="requestFeedback" role="status"></p></form></section><div class="empty" id="catalogNotice">Каталог находится в стадии наполнения. До публикации будут подтверждены состав услуг, цены, исполнение, условия оплаты и возврата.</div></section>
 <section class="page" id="employees">
-<div class="eyebrow">VISSO / AI Employees</div><h1>40 AI-сотрудников</h1>
-<p class="page-intro">40 специалистов с понятными русскими должностями и описанием задач. Откройте профиль, чтобы узнать, за что отвечает сотрудник и какой результат готовит.</p>
+<div class="eyebrow">VISSO / AI Employees</div><h1>100 AI-сотрудников</h1>
+<p class="page-intro">100 специалистов для разных задач и отраслей бизнеса. Ищите по должности, навыку, задаче или сфере деятельности и открывайте профиль каждого сотрудника.</p>
 <div class="employee-tools">
-<label class="search-wrap"><span>⌕</span><input id="employeeSearch" type="search" placeholder="Найти сотрудника или задачу..." aria-label="Поиск AI-сотрудника"></label>
+<label class="search-wrap"><span>⌕</span><input id="employeeSearch" type="search" placeholder="Поиск по должности, задаче или отрасли..." aria-label="Поиск AI-сотрудника"></label>
 <div class="market-filters" role="group" aria-label="Фильтр AI-сотрудников">
-<button class="filter active" data-employee-filter="all">Все роли</button><button class="filter" data-employee-filter="sales">Продажи</button><button class="filter" data-employee-filter="marketing">Маркетинг</button><button class="filter" data-employee-filter="analytics">Аналитика</button><button class="filter" data-employee-filter="operations">Операции</button><button class="filter" data-employee-filter="creative">Креатив</button>
+<button class="filter active" data-employee-filter="all">Все роли</button><button class="filter" data-employee-filter="sales">Продажи</button><button class="filter" data-employee-filter="marketing">Маркетинг</button><button class="filter" data-employee-filter="analytics">Аналитика</button><button class="filter" data-employee-filter="operations">Операции</button><button class="filter" data-employee-filter="creative">Креатив</button><button class="filter" data-employee-filter="business">Бизнес</button>
 </div></div>
+<p class="market-empty" id="employeeCount" aria-live="polite">Показано 100 из 100 сотрудников</p>
 <div class="grid employee-grid" id="employeeGrid">
 <button class="tile employee-card" data-employee="sales" data-group="sales" data-search="sales manager продажи лиды crm сделки"><span class="employee-avatar avatar-a">SA</span><span class="market-meta">SALES · ПРОДАЖИ</span><h3>Менеджер по продажам (AI Sales Manager)</h3><p>Квалификация обращений, подготовка ответов и сопровождение воронки.</p><span class="card-action">Профиль роли <b>↗</b></span></button>
 <button class="tile employee-card" data-employee="lead" data-group="sales" data-search="lead qualification лидогенерация квалификация клиентов"><span class="employee-avatar avatar-b">LQ</span><span class="market-meta">SALES · ЛИДЫ</span><h3>Специалист по квалификации заявок (Lead Qualification Agent)</h3><p>Сегментация входящих лидов и подготовка приоритетов для менеджера.</p><span class="card-action">Профиль роли <b>↗</b></span></button>
@@ -560,13 +561,19 @@ const employeeProfiles={
 };
 let employeeFilter="all";
 function renderEmployees(){
- const q=(document.getElementById("employeeSearch")?.value||"").trim().toLowerCase();
+ const q=(document.getElementById("employeeSearch")?.value||"").trim().toLocaleLowerCase("ru");
  let visible=0;
  document.querySelectorAll(".employee-card").forEach(card=>{
-  const show=(employeeFilter==="all"||card.dataset.group===employeeFilter)&&(!q||card.dataset.search.includes(q)||card.textContent.toLowerCase().includes(q));
+  const profile=employeeProfiles[card.dataset.employee];
+  const searchable=[card.dataset.search,card.textContent,profile?.category,profile?.title,profile?.description,...(profile?.tasks||[])].filter(Boolean).join(" ").toLocaleLowerCase("ru");
+  const matchesGroup=employeeFilter==="all"||card.dataset.group===employeeFilter;
+  const matchesSearch=!q||searchable.includes(q);
+  const show=matchesGroup&&matchesSearch;
   card.hidden=!show;if(show)visible++;
  });
  document.getElementById("employeeEmpty").hidden=visible!==0;
+ const count=document.getElementById("employeeCount");
+ if(count)count.textContent="Показано "+visible+" из 100 сотрудников";
 }
 document.querySelectorAll("[data-employee-filter]").forEach(btn=>btn.addEventListener("click",()=>{
  employeeFilter=btn.dataset.employeeFilter;
@@ -574,6 +581,7 @@ document.querySelectorAll("[data-employee-filter]").forEach(btn=>btn.addEventLis
  renderEmployees();
 }));
 document.getElementById("employeeSearch").addEventListener("input",renderEmployees);
+renderEmployees();
 document.getElementById("employeeGrid").addEventListener("click",event=>{
  const card=event.target.closest("[data-employee]");if(!card)return;
  const p=employeeProfiles[card.dataset.employee];if(!p)return;
