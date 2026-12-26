@@ -742,10 +742,23 @@ function closeEmployeeDetail(){
 }
 document.getElementById("employeeDetailClose").addEventListener("click",closeEmployeeDetail);
 document.getElementById("employeeRequest").addEventListener("click",()=>{
+ const title=document.getElementById("employeeDetailTitle").textContent.trim();
+ const description=document.getElementById("employeeDetailDescription").textContent.trim();
+ const tasks=[...document.querySelectorAll("#employeeDetailTasks li")].map(item=>item.textContent.trim()).filter(Boolean);
+ if(!title)return;
  document.getElementById("employeeDetail").hidden=true;
  route("marketplace");
- const card=document.querySelector('[data-service="ai-sales"]');
- if(card)card.click();
+ const field=document.getElementById("requestTask");
+ if(field)field.value=[
+  "Запрос на подключение AI-сотрудника VISSO: "+title+".",
+  description?"Описание роли: "+description:"",
+  tasks.length?"Зона ответственности:\n"+tasks.map((task,index)=>(index+1)+". "+task).join("\n"):"",
+  "Прошу уточнить доступный сценарий работы, необходимые интеграции, сроки и стоимость."
+ ].filter(Boolean).join("\n\n");
+ const feedback=document.getElementById("requestFeedback");
+ if(feedback)feedback.textContent="Выбран сотрудник: "+title+". Заполните имя и контакт, затем отправьте заявку.";
+ document.getElementById("requestForm").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("requestName").focus({preventScroll:true});
 });
 
 const services={
