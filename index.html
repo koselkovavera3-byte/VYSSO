@@ -785,11 +785,17 @@ async function loadMyTeams(){
   });
   const remove=document.createElement("button");remove.type="button";remove.className="btn";remove.textContent="Удалить";
   remove.addEventListener("click",async()=>{
-   if(!window.confirm("Удалить команду «"+team.name+"»?"))return;
-   remove.disabled=true;
-   const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"delete",id:team.id}});
-   if(error||!data?.ok){remove.disabled=false;meta.textContent=data?.error||error?.message||"Не удалось удалить команду.";return;}
-   await loadMyTeams();
+   if(remove.disabled||!window.confirm("Удалить команду «"+team.name+"»?"))return;
+   remove.disabled=true;remove.textContent="Удаляем…";
+   meta.textContent="Отправляем запрос на удаление…";
+   try{
+    const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"delete",id:team.id}});
+    if(error||!data?.ok)throw new Error(data?.error||error?.message||"Не удалось удалить команду.");
+    await loadMyTeams();
+   }catch(error){
+    remove.disabled=false;remove.textContent="Удалить";
+    meta.textContent=(error instanceof Error?error.message:"Не удалось удалить команду.")+" Команда осталась в списке.";
+   }
   });
   actions.append(edit,repeat,remove);card.append(title,roles,goal,meta,actions);teamsList.append(card);
  });
