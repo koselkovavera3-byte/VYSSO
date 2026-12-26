@@ -77,6 +77,9 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 @media(max-width:560px){.employee-grid{grid-template-columns:1fr}.employee-card{min-height:210px}.employee-detail{padding:18px}}
 
 
+.team-builder{margin:34px 0 42px;padding:28px;border:1px solid #fff;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(226,234,255,.68));box-shadow:0 18px 48px rgba(58,71,132,.12),inset 0 1px 0 #fff;backdrop-filter:blur(20px)}
+.builder-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.builder-heading h2{margin:5px 0 8px;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}.builder-heading p{margin:0;max-width:650px;color:var(--muted);font-size:14px}.builder-counter{white-space:nowrap;padding:10px 14px;border:1px solid #d5def4;border-radius:999px;background:#fff;color:#6042c2;font-size:13px;font-weight:800}.builder-search{max-width:none;margin:22px 0 14px}.builder-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:430px;overflow:auto;padding:2px}.builder-option{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid #dbe3f5;border-radius:15px;background:#ffffffb8;cursor:pointer;min-width:0}.builder-option:hover{border-color:#b9a2ff;background:#fff}.builder-option input{width:18px;height:18px;flex:0 0 auto;margin:3px 0 0;accent-color:#7651f5}.builder-option span{min-width:0}.builder-option strong{display:block;font-size:13px;line-height:1.45}.builder-option small{display:block;margin-top:4px;color:#71809d;font-size:11px;line-height:1.45}.builder-option[hidden]{display:none}.builder-selected{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:17px 0;padding:16px;border:1px solid #d8def2;border-radius:16px;background:#ffffffa8}.builder-selected p{margin:5px 0 0;color:var(--muted);font-size:12px}.builder-goal-label{display:block;margin:12px 0 7px;font-size:12px;font-weight:800}.builder-goal{width:100%;resize:vertical;border:1px solid #d5def4;border-radius:14px;padding:13px;background:#ffffffc9;font:inherit}.builder-feedback{margin:10px 0 0;color:var(--muted);font-size:12px}.builder-list-empty{grid-column:1/-1;padding:20px;color:var(--muted);text-align:center}.builder-option:focus-within{outline:2px solid #bba5ff;outline-offset:2px}
+@media(max-width:650px){.team-builder{padding:19px}.builder-heading{display:block}.builder-counter{display:inline-block;margin-top:13px}.builder-list{grid-template-columns:1fr;max-height:380px}.builder-selected{align-items:flex-start;flex-direction:column}}
 .package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .package-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:330px}
 .package-top{display:flex;align-items:center;justify-content:space-between;width:100%}
@@ -261,6 +264,16 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 <section class="page" id="packages">
 <div class="eyebrow">VISSO / AI Teams</div><h1>AI-команды для бизнеса</h1>
 <p class="page-intro">Готовые составы цифровых специалистов под задачи компании. Выберите команду, изучите роли и отправьте запрос на подбор и подключение.</p>
+<section class="team-builder" aria-labelledby="teamBuilderTitle">
+<div class="builder-heading"><div><div class="market-meta">CUSTOM TEAM BUILDER</div><h2 id="teamBuilderTitle">Соберите свою AI-команду</h2><p>Выберите специалистов из каталога. Можно объединять роли из разных направлений и отправить весь состав одной заявкой.</p></div><div class="builder-counter" id="teamBuilderCount" aria-live="polite">Выбрано: 0</div></div>
+<label class="search-wrap builder-search"><span>⌕</span><input id="teamBuilderSearch" type="search" placeholder="Найти специалиста по должности, отрасли или задаче..." aria-label="Поиск специалистов для команды"></label>
+<div class="builder-list" id="teamBuilderList" aria-label="Список специалистов для выбора"></div>
+<div class="builder-selected"><div><strong>Ваша команда</strong><p id="teamBuilderSummary">Пока никого не выбрали.</p></div><button class="btn" type="button" id="teamBuilderClear">Очистить выбор</button></div>
+<label class="builder-goal-label" for="teamBuilderGoal">Главная задача команды (необязательно)</label>
+<textarea id="teamBuilderGoal" class="builder-goal" rows="2" maxlength="800" placeholder="Например: обрабатывать заявки, вести клиентов и готовить еженедельные отчёты."></textarea>
+<button class="btn primary" type="button" id="teamBuilderRequest" disabled>Отправить состав одной заявкой</button>
+<p class="builder-feedback" id="teamBuilderFeedback" role="status">Выберите хотя бы одного сотрудника. Отправка произойдёт через обычную защищённую форму VISSO.</p>
+</section>
 <div class="grid package-grid" style="margin-top:32px">
 <article class="tile package-card"><div class="package-top"><span class="package-icon">↗</span><span class="market-meta">SALES TEAM</span></div><h3>Команда продаж</h3><p>Для обработки обращений, квалификации лидов и поддержки менеджеров.</p><ul><li>AI Sales Manager</li><li>Lead Qualification Agent</li><li>Customer Support Agent</li></ul><button class="btn primary package-cta" data-package="sales">Выбрать команду</button></article>
 <article class="tile package-card"><div class="package-top"><span class="package-icon">⌁</span><span class="market-meta">GROWTH TEAM</span></div><h3>Маркетинг и рост</h3><p>Для стратегии, контента, социальных сетей и поискового продвижения.</p><ul><li>Marketing Strategist</li><li>Content Creator</li><li>SMM Manager</li><li>SEO Specialist</li></ul><button class="btn primary package-cta" data-package="growth">Выбрать команду</button></article>
@@ -456,6 +469,64 @@ document.getElementById("packageRequest").addEventListener("click",()=>{
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Пакет выбран. Заполните имя и контакт, затем отправьте запрос.";
 });
+
+// VISSO custom AI team builder — selection is local until the user submits the inquiry.
+const teamBuilderSelected=new Set();
+const teamBuilderList=document.getElementById("teamBuilderList");
+const teamBuilderSearch=document.getElementById("teamBuilderSearch");
+const teamBuilderCount=document.getElementById("teamBuilderCount");
+const teamBuilderSummary=document.getElementById("teamBuilderSummary");
+const teamBuilderRequest=document.getElementById("teamBuilderRequest");
+const teamBuilderFeedback=document.getElementById("teamBuilderFeedback");
+function renderTeamBuilder(){
+ const q=(teamBuilderSearch.value||"").trim().toLocaleLowerCase("ru");
+ const cards=[...document.querySelectorAll(".employee-card")];
+ teamBuilderList.replaceChildren();
+ let visible=0;
+ cards.forEach(card=>{
+  const id=card.dataset.employee,profile=employeeProfiles[id];
+  if(!profile)return;
+  const haystack=[card.dataset.search,profile.title,profile.category,profile.description,...profile.tasks].join(" ").toLocaleLowerCase("ru");
+  if(q&&!haystack.includes(q))return;
+  visible++;
+  const label=document.createElement("label");label.className="builder-option";
+  const input=document.createElement("input");input.type="checkbox";input.value=id;input.checked=teamBuilderSelected.has(id);
+  input.addEventListener("change",()=>{
+   if(input.checked)teamBuilderSelected.add(id);else teamBuilderSelected.delete(id);
+   updateTeamBuilderSummary();
+  });
+  const body=document.createElement("span");
+  const title=document.createElement("strong");title.textContent=profile.title;
+  const meta=document.createElement("small");meta.textContent=profile.category.replaceAll(" / "," · ");
+  body.append(title,meta);label.append(input,body);teamBuilderList.append(label);
+ });
+ if(!visible){const empty=document.createElement("div");empty.className="builder-list-empty";empty.textContent="Специалисты не найдены. Измените поисковый запрос.";teamBuilderList.append(empty);}
+}
+function updateTeamBuilderSummary(){
+ const ids=[...teamBuilderSelected];
+ teamBuilderCount.textContent="Выбрано: "+ids.length;
+ teamBuilderRequest.disabled=ids.length===0;
+ if(!ids.length){teamBuilderSummary.textContent="Пока никого не выбрали.";return;}
+ const names=ids.map(id=>employeeProfiles[id]?.title).filter(Boolean);
+ teamBuilderSummary.textContent=names.slice(0,5).join(" · ")+(names.length>5?" и ещё "+(names.length-5):"");
+}
+teamBuilderSearch.addEventListener("input",renderTeamBuilder);
+document.getElementById("teamBuilderClear").addEventListener("click",()=>{
+ teamBuilderSelected.clear();renderTeamBuilder();updateTeamBuilderSummary();teamBuilderFeedback.textContent="Выбор очищен.";
+});
+teamBuilderRequest.addEventListener("click",()=>{
+ const names=[...teamBuilderSelected].map(id=>employeeProfiles[id]?.title).filter(Boolean);
+ if(!names.length)return;
+ const goal=document.getElementById("teamBuilderGoal").value.trim();
+ const task=["Хочу собрать индивидуальную AI-команду VISSO.", "Состав команды:",...names.map((name,index)=>(index+1)+". "+name),goal?"Главная задача команды: "+goal:"","Прошу уточнить сценарии работы, интеграции, сроки и стоимость. До согласования никаких внешних действий от имени компании не выполнять."].filter(Boolean).join("\n");
+ route("marketplace");
+ const requestTask=document.getElementById("requestTask");
+ if(requestTask)requestTask.value=task;
+ const feedback=document.getElementById("requestFeedback");
+ if(feedback)feedback.textContent="Состав команды подготовлен. Заполните имя и контакт, затем отправьте одну заявку.";
+ teamBuilderFeedback.textContent="Состав перенесён в форму заявки. Для отправки заполните контактные данные.";
+});
+renderTeamBuilder();updateTeamBuilderSummary();
 
 const employeeProfiles={
  sales:{category:"SALES / ПРОДАЖИ",title:"Менеджер по продажам (AI Sales Manager)",description:"Помогает команде обрабатывать входящие запросы и поддерживать порядок в воронке продаж.",tasks:["Классифицировать обращение и извлекать потребность клиента","Подготавливать персональный черновик ответа","Формировать краткую сводку по сделке и следующий рекомендуемый шаг","Передавать решение менеджеру для подтверждения"]},
