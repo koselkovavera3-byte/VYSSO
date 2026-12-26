@@ -397,6 +397,7 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 <script>
 const pages=[...document.querySelectorAll('.page')];
 function route(id){const target=document.getElementById(id)||document.getElementById('home');pages.forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===target.id));document.getElementById('mobileNav').classList.remove('open');if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id);window.scrollTo({top:0,behavior:'smooth'});}
+function showRequestForm(){const form=document.getElementById("requestForm");if(!form)return;form.scrollIntoView({behavior:"smooth",block:"center"});const name=document.getElementById("requestName");if(name)name.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-route]');if(el){e.preventDefault();route(el.dataset.route);}});
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileNav').classList.toggle('open'));
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
@@ -441,6 +442,7 @@ document.getElementById("integrationRequest").addEventListener("click",()=>{
  if(task)task.value="Запрос из VISSO Integration Center: подключение "+selectedIntegration.title+". Интересуют сценарии: "+selectedIntegration.includes.join("; ")+". Прошу уточнить безопасный способ авторизации, необходимые разрешения и этапы настройки.";
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Интеграция выбрана. Заполните имя и контакт, затем отправьте запрос. Не указывайте пароли и API-ключи.";
+ showRequestForm();
 });
 
 const studioServices={
@@ -473,6 +475,7 @@ document.getElementById("studioRequest").addEventListener("click",()=>{
  if(task)task.value="Запрос из VISSO Creative Studio: "+selectedStudio.title+". Интересует: "+selectedStudio.includes.join("; ")+". Прошу уточнить формат результата, сроки и стоимость.";
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Направление выбрано. Заполните имя и контакт, затем отправьте запрос.";
+ showRequestForm();
 });
 
 const packageProfiles={
@@ -505,6 +508,7 @@ document.getElementById("packageRequest").addEventListener("click",()=>{
  if(task)task.value="Интересует подключение пакета VISSO: "+selectedPackage.title+". Прошу обсудить состав, интеграции, сроки и стоимость.";
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Пакет выбран. Заполните имя и контакт, затем отправьте запрос.";
+ showRequestForm();
 });
 
 const employeeProfiles={
@@ -672,6 +676,7 @@ teamBuilderRequest.addEventListener("click",()=>{
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Состав команды подготовлен. Заполните имя и контакт, затем отправьте одну заявку.";
  teamBuilderFeedback.textContent="Состав перенесён в форму заявки. Для отправки заполните контактные данные.";
+ showRequestForm();
 });
 teamBuilderSave.addEventListener("click",()=>{
  if(!teamBuilderSelected.size)return;
