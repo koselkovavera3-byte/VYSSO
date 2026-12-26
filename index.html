@@ -214,7 +214,23 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 </section>
 <div class="empty package-footnote">Пакеты пока без публичных цен: стоимость и сроки зависят от интеграций, объёма задач и требований к проверке человеком.</div>
 </section>
-<section class="page" id="studio"><div class="eyebrow">VISSO / Creative Studio</div><h1>Creative Studio</h1><p class="page-intro">Творческие инструменты для создания визуального контента, видео и аудио.</p><div class="grid" style="margin-top:32px"><div class="tile"><div class="icon">◈</div><h3>Design</h3><p>Визуальные материалы, брендинг и цифровой дизайн.</p></div><div class="tile"><div class="icon">▷</div><h3>Video</h3><p>Видеоконтент, рекламные ролики и монтаж.</p></div><div class="tile"><div class="icon">♫</div><h3>Sound</h3><p>Голос, аудиоматериалы и звуковое оформление.</p></div></div><div class="empty">Инструменты редакторов будут включаться по мере интеграции реальных сервисов.</div></section>
+<section class="page" id="studio">
+<div class="eyebrow">VISSO / Creative Studio</div><h1>Creative Studio</h1>
+<p class="page-intro">Три творческих направления для задач бренда и бизнеса. Выберите услугу, посмотрите состав работ и отправьте бриф.</p>
+<div class="grid" id="studioGrid" style="margin-top:32px">
+<button class="tile studio-card" type="button" data-studio="design"><span class="icon">◈</span><span class="market-meta">DESIGN STUDIO</span><h3>Дизайн и брендинг</h3><p>Создание визуального образа компании и материалов для продвижения.</p><span class="btn secondary">Подробнее →</span></button>
+<button class="tile studio-card" type="button" data-studio="video"><span class="icon">▷</span><span class="market-meta">VIDEO STUDIO</span><h3>Видео и реклама</h3><p>Концепции, сценарии и технические задания для видеоконтента.</p><span class="btn secondary">Подробнее →</span></button>
+<button class="tile studio-card" type="button" data-studio="sound"><span class="icon">♫</span><span class="market-meta">SOUND STUDIO</span><h3>Звук и озвучка</h3><p>Голосовые материалы, аудиореклама и звуковое оформление.</p><span class="btn secondary">Подробнее →</span></button>
+</div>
+<section class="service-detail" id="studioDetail" hidden aria-live="polite">
+<button class="detail-close" id="studioDetailClose" type="button">← Ко всем направлениям</button>
+<div class="eyebrow" id="studioCategory">VISSO / STUDIO</div><h2 id="studioTitle"></h2><p id="studioDescription"></p>
+<h3>Что можно заказать</h3><ul id="studioIncludes"></ul>
+<p class="status-note">Сейчас VISSO принимает бриф и запрос на услугу. Встроенные редакторы, генерация файлов, рендеринг и публикация пока не подключены.</p>
+<button class="btn primary" id="studioRequest" type="button">Составить заявку на эту услугу</button>
+</section>
+<div class="empty" id="studioNote">После получения брифа команда уточнит объём, формат результата, сроки и стоимость до начала работ.</div>
+</section>
 <section class="page" id="integrations"><div class="eyebrow">VISSO / Integration Center</div><h1>Integration Center</h1><p class="page-intro">Подключайте привычные системы к единому рабочему пространству. Карточка сервиса не означает, что интеграция уже активна.</p><div class="grid" style="margin-top:32px"><div class="tile"><h3>Telegram</h3><p>Мессенджер и уведомления · планируется</p></div><div class="tile"><h3>Bitrix24</h3><p>CRM и бизнес-процессы · планируется</p></div><div class="tile"><h3>Yandex</h3><p>Сервисы экосистемы · планируется</p></div><div class="tile"><h3>amoCRM</h3><p>Работа с клиентами · планируется</p></div><div class="tile"><h3>API / Webhook</h3><p>Связь с внешними системами · планируется</p></div><div class="tile"><h3>VK / Email / Sheets</h3><p>Каналы и рабочие данные · планируется</p></div></div><div class="empty">Подключение появится после реализации безопасной авторизации, проверки соединения и управления разрешениями.</div></section>
 <section class="page" id="cabinet"><div class="eyebrow">VISSO / Personal Cabinet</div><h1>Personal Cabinet</h1><p class="page-intro">Личное пространство для заказов, сервисов, интеграций и настроек аккаунта.</p><div class="empty">Личный кабинет появится после подключения авторизации и серверного хранения данных. Сейчас вход и оплата не имитируются.</div></section>
 </main><footer class="shell footer"><span>© 2026 VISSO. Digital Business Platform.</span><span>Платформа в разработке · Функции обозначены честно</span></footer>
@@ -226,6 +242,38 @@ document.getElementById('menuBtn').addEventListener('click',()=>document.getElem
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
 
 
+
+const studioServices={
+ design:{category:"DESIGN STUDIO / ДИЗАЙН",title:"Дизайн и брендинг",description:"Подготовка визуальной системы и материалов, которые помогают бизнесу выглядеть узнаваемо и последовательно.",includes:["Логотип и базовая айдентика","Цветовая палитра, типографика и визуальные правила","Баннеры и макеты для социальных сетей","Дизайн лендинга или отдельных веб-экранов","Презентации, коммерческие предложения и рекламные материалы"]},
+ video:{category:"VIDEO STUDIO / ВИДЕО",title:"Видео и реклама",description:"Разработка идеи и производственного брифа для рекламных и информационных видеоматериалов.",includes:["Идея и концепция рекламного ролика","Сценарий и раскадровка","Вертикальные ролики для коротких видеоформатов","Техническое задание на монтаж и графику","Адаптация сценария под Telegram, VK и другие площадки"]},
+ sound:{category:"SOUND STUDIO / ЗВУК",title:"Звук и озвучка",description:"Подготовка аудиоконтента и требований к голосу, звучанию и финальному аудиофайлу.",includes:["Текст для голосовой рекламы и автоответчика","Бриф на дикторскую озвучку","Аудиоролики для рекламных кампаний","Звуковое оформление видео и презентаций","Концепция джингла или подкаст-заставки"]}
+};
+let selectedStudio=null;
+document.querySelectorAll("[data-studio]").forEach(btn=>btn.addEventListener("click",()=>{
+ selectedStudio=studioServices[btn.dataset.studio];if(!selectedStudio)return;
+ document.getElementById("studioCategory").textContent=selectedStudio.category;
+ document.getElementById("studioTitle").textContent=selectedStudio.title;
+ document.getElementById("studioDescription").textContent=selectedStudio.description;
+ const ul=document.getElementById("studioIncludes");ul.replaceChildren();
+ selectedStudio.includes.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.append(li);});
+ document.getElementById("studioGrid").hidden=true;
+ document.getElementById("studioNote").hidden=true;
+ document.getElementById("studioDetail").hidden=false;
+}));
+function closeStudioDetail(){
+ document.getElementById("studioDetail").hidden=true;
+ document.getElementById("studioGrid").hidden=false;
+ document.getElementById("studioNote").hidden=false;
+}
+document.getElementById("studioDetailClose").addEventListener("click",closeStudioDetail);
+document.getElementById("studioRequest").addEventListener("click",()=>{
+ if(!selectedStudio)return;
+ route("marketplace");
+ const task=document.getElementById("requestTask");
+ if(task)task.value="Запрос из VISSO Creative Studio: "+selectedStudio.title+". Интересует: "+selectedStudio.includes.join("; ")+". Прошу уточнить формат результата, сроки и стоимость.";
+ const feedback=document.getElementById("requestFeedback");
+ if(feedback)feedback.textContent="Направление выбрано. Заполните имя и контакт, затем отправьте запрос.";
+});
 
 const packageProfiles={
  sales:{category:"SALES TEAM / КОМАНДА ПРОДАЖ",title:"Команда продаж",description:"Сценарий: входящий запрос → квалификация → подготовка ответа → передача менеджеру.",roles:["AI Sales Manager — ведёт карточку обращения и готовит следующий шаг","Lead Qualification Agent — оценивает соответствие критериям и приоритет","Customer Support Agent — помогает с типовыми вопросами и эскалацией"]},
