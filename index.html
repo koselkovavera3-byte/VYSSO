@@ -807,7 +807,7 @@ async function loadMyTeams(){
     const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"delete",id:team.id}});
     if(error||!data?.ok)throw new Error(data?.error||error?.message||"Не удалось удалить команду.");
     const refreshed=await loadMyTeams();
-    if(!refreshed)teamsList.dataset.notice="Команда удалена, но список не удалось обновить. Повторите загрузку раздела.";
+    if(!refreshed)teamsList.textContent="Команда удалена успешно, но список не удалось обновить. Обновите раздел, чтобы загрузить актуальные команды.";
    }catch(error){
     remove.disabled=false;remove.textContent="Удалить";
     meta.textContent=(error instanceof Error?error.message:"Не удалось удалить команду.")+" Команда осталась в списке.";
