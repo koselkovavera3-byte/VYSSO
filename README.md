@@ -45,6 +45,7 @@ Supabase stores inquiry and saved-team records. Browser code uses only the publi
 - Edge Function deployments and their server-side token-validation logic were inspected.
 - The latest `index.html` passed static JavaScript syntax checks; internal element references and section links were checked.
 - The employee catalogue contains 100 cards and 100 corresponding profiles.
+- All 100 employee profiles have four distinct, role-specific responsibilities; card titles and profile titles match.
 - The owner inbox UI and `visso-admin` request handlers are present in `index.html`; the deployed function's trusted `app_metadata` authorization check was inspected. Live owner authorization and status updates have not been tested in a browser.
 
 **Implemented but not yet verified end to end**
