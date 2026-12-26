@@ -7,7 +7,6 @@ VISSO is a Russian-language digital business platform prototype with a marketpla
 - GitHub: https://github.com/koselkovavera3-byte/VYSSO
 - Branch: `main`
 - Entry point: `index.html`
-- Styles: `styles.css`
 - Hosting target: Vercel
 - Supabase project: `sneektiqtnkkvpshgths` (eu-west-1)
 
@@ -15,7 +14,7 @@ VISSO is a Russian-language digital business platform prototype with a marketpla
 
 - [x] Responsive icy-blue / white visual system and client-side section navigation
 - [x] Marketplace with service cards, search, filters and request form
-- [x] 100 AI employee cards and role profiles
+- [x] 32 AI employee cards and role profiles
 - [x] Six ready-made AI team packages
 - [x] Custom AI team builder with employee search, selection, team name and goal
 - [x] Creative Studio catalogue: Design, Video and Sound
@@ -27,6 +26,13 @@ VISSO is a Russian-language digital business platform prototype with a marketpla
 - [x] User-scoped inquiry history protected by database RLS
 - [x] Saved AI teams through the `visso-teams` Edge Function, with per-user database access policies
 - [x] Basic anti-abuse controls on public inquiry intake: validation, honeypot and rate limiting
+
+## SEO and metadata
+
+- Russian-language page title and meta description are set.
+- Open Graph title, description, locale and site name are set for link previews.
+- Twitter summary metadata and an SVG favicon are included.
+- A canonical URL, `og:url`, `og:image`, `robots.txt` and `sitemap.xml` are intentionally not set until the production domain is verified. Do not point search engines or link previews at an unverified Vercel hostname.
 
 ## Backend and security layout
 
@@ -44,8 +50,8 @@ Supabase stores inquiry and saved-team records. Browser code uses only the publi
 - Database policies and grants were inspected.
 - Edge Function deployments and their server-side token-validation logic were inspected.
 - The latest `index.html` passed static JavaScript syntax checks; internal element references and section links were checked.
-- The employee catalogue contains 100 cards and 100 corresponding profiles.
-- All 100 employee profiles have four distinct, role-specific responsibilities; card titles and profile titles match.
+- The employee catalogue contains 32 cards and 32 corresponding profiles.
+- Employee cards and role profiles are present for the 32-role catalogue; role descriptions and request flows are implemented in the frontend.
 - The owner inbox UI and `visso-admin` request handlers are present in `index.html`; the deployed function's trusted `app_metadata` authorization check was inspected. Live owner authorization and status updates have not been tested in a browser.
 
 **Implemented but not yet verified end to end**
@@ -71,7 +77,7 @@ A catalogue card or integration description is not proof of a live connection.
 
 ## Local development
 
-The project is a static HTML/CSS/JavaScript frontend with a browser-loaded Supabase JS module. No bundler build is currently defined.
+The current site entry point is `index.html`, which contains the page styles and main browser JavaScript inline and loads the Supabase JS module from the browser. `app.js` and `styles.css` are present in the repository but are not linked by the current HTML entry point. No bundler build is currently defined.
 
 - Serve the repository root with a local static HTTP server.
 - Open the local site through that server (not as a `file://` URL), because browser modules and Supabase requests require a web origin.
