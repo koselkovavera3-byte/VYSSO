@@ -86,6 +86,8 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 @media(max-width:850px){.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.package-grid{grid-template-columns:1fr}.package-card{min-height:unset}.package-detail{padding:18px}}
 
+
+.auth-layout{max-width:760px;margin:34px auto;display:grid;grid-template-columns:1fr;gap:18px}.auth-card{background:#ffffffd9;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}.auth-tabs{display:flex;gap:10px;margin-bottom:24px}.auth-form{display:grid;gap:10px}.auth-form label{font-size:13px;font-weight:700;color:#52677d;margin-top:8px}.auth-form input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f8fbfe;color:var(--ink);font:inherit;outline:none}.auth-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9dc8e833}.auth-form .btn{margin-top:12px}.auth-link{border:0;background:none;color:#376f99;text-decoration:underline;cursor:pointer;padding:8px}.auth-feedback{min-height:24px;color:var(--muted);font-size:13px;margin:16px 0 0}.auth-account h2{overflow-wrap:anywhere}.auth-note{max-width:760px;margin:0 auto 30px}@media(max-width:600px){.auth-card{padding:20px}.auth-tabs .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -256,7 +258,28 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 </section>
 <div class="empty" id="integrationNote">Безопасность прежде всего: токены и пароли не отправляйте в форму заявки. Настройка подключения должна проходить через защищённую авторизацию конкретного сервиса.</div>
 </section>
-<section class="page" id="cabinet"><div class="eyebrow">VISSO / Personal Cabinet</div><h1>Personal Cabinet</h1><p class="page-intro">Личное пространство для заказов, сервисов, интеграций и настроек аккаунта.</p><div class="empty">Личный кабинет появится после подключения авторизации и серверного хранения данных. Сейчас вход и оплата не имитируются.</div></section>
+<section class="page" id="cabinet">
+<div class="eyebrow">VISSO / PERSONAL CABINET</div><h1>Личный кабинет</h1>
+<p class="page-intro">Войдите в VISSO или создайте аккаунт, чтобы управлять своим рабочим пространством.</p>
+<div class="auth-layout">
+ <div class="auth-card" id="authPanel">
+  <div class="auth-tabs"><button class="btn primary" type="button" data-auth-tab="login">Войти</button><button class="btn" type="button" data-auth-tab="signup">Регистрация</button></div>
+  <form id="authForm" class="auth-form">
+   <label for="authEmail">Email</label><input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label for="authPassword">Пароль</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов">
+   <button class="btn primary" id="authSubmit" type="submit">Войти</button>
+   <button class="auth-link" id="forgotPassword" type="button">Забыли пароль?</button>
+  </form>
+  <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite">Для регистрации потребуется подтвердить email.</p>
+ </div>
+ <div class="auth-card auth-account" id="accountPanel" hidden>
+  <div class="eyebrow">ВАШ АККАУНТ</div><h2 id="accountEmail"></h2>
+  <p class="page-intro">Вы вошли в VISSO. Персональные заявки и история заказов будут подключены следующим этапом.</p>
+  <button class="btn" id="signOut" type="button">Выйти из аккаунта</button>
+ </div>
+</div>
+<div class="empty auth-note">Безопасность: используйте только свой пароль. VISSO не просит присылать пароль или коды подтверждения в заявках и сообщениях.</div>
+</section>
 </main><footer class="shell footer"><span>© 2026 VISSO. Digital Business Platform.</span><span>Платформа в разработке · Функции обозначены честно</span></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
@@ -529,4 +552,56 @@ document.getElementById("requestForm").addEventListener("submit",async event=>{
 });
 
 if(location.hash)route(location.hash.slice(1));
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.121.0";
+const supabase = createClient("https://sneektiqtnkkvpshgths.supabase.co", "sb_publishable_aVDpWdQEq89S6WwVRbUb0A_E_8HmGJH");
+const form=document.getElementById("authForm"), feedback=document.getElementById("authFeedback");
+const submit=document.getElementById("authSubmit"), loginPanel=document.getElementById("authPanel"), accountPanel=document.getElementById("accountPanel");
+let mode="login";
+function setMode(next){
+ mode=next;
+ document.querySelectorAll("[data-auth-tab]").forEach(b=>{const active=b.dataset.authTab===mode;b.classList.toggle("primary",active);});
+ submit.textContent=mode==="login"?"Войти":"Создать аккаунт";
+ document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
+ document.getElementById("forgotPassword").hidden=mode!=="login";
+ feedback.textContent=mode==="login"?"Войдите с помощью email и пароля.":"После регистрации проверьте почту и подтвердите адрес.";
+}
+document.querySelectorAll("[data-auth-tab]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.authTab)));
+form.addEventListener("submit",async e=>{
+ e.preventDefault();submit.disabled=true;feedback.textContent="Проверяем данные…";
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ try{
+  if(mode==="signup"){
+   const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+"/#cabinet"}});
+   if(error)throw error;
+   feedback.textContent=data.session?"Аккаунт создан. Вы вошли в VISSO.":"Письмо для подтверждения отправлено на "+email+". Перейдите по ссылке из письма.";
+  }else{
+   const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
+   feedback.textContent="Вход выполнен.";
+  }
+ }catch(err){feedback.textContent=err?.message||"Не удалось выполнить запрос. Попробуйте ещё раз.";}
+ finally{submit.disabled=false;}
+});
+document.getElementById("forgotPassword").addEventListener("click",async()=>{
+ const email=document.getElementById("authEmail").value.trim();
+ if(!email){feedback.textContent="Сначала укажите email.";return;}
+ feedback.textContent="Отправляем ссылку для восстановления…";
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/#cabinet"});
+ feedback.textContent=error?error.message:"Если адрес зарегистрирован, письмо для восстановления отправлено.";
+});
+document.getElementById("signOut").addEventListener("click",async()=>{
+ const {error}=await supabase.auth.signOut();feedback.textContent=error?error.message:"Вы вышли из аккаунта.";
+});
+supabase.auth.onAuthStateChange((_event,session)=>{
+ const user=session?.user;
+ loginPanel.hidden=!!user;accountPanel.hidden=!user;
+ if(user)document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
+});
+const {data:{session}}=await supabase.auth.getSession();
+loginPanel.hidden=!!session;accountPanel.hidden=!session;
+if(session)document.getElementById("accountEmail").textContent=session.user.email||"Аккаунт VISSO";
+setMode("login");
+</script>
+</body></html>
