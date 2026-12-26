@@ -347,7 +347,7 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 <script>
 const pages=[...document.querySelectorAll('.page')];
 function route(id){const target=document.getElementById(id)||document.getElementById('home');pages.forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===target.id));document.getElementById('mobileNav').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');document.getElementById('menuBtn').setAttribute('aria-label','Открыть меню');if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id);window.scrollTo({top:0,behavior:'smooth'});}
-function showRequestForm(){const form=document.getElementById("requestForm");if(!form)return;form.scrollIntoView({behavior:"smooth",block:"center"});const name=document.getElementById("requestName");if(name)name.focus({preventScroll:true});}
+function showRequestForm(){const form=document.getElementById("requestForm");if(!form)return;route("marketplace");const detail=document.getElementById("serviceDetail");const grid=document.getElementById("marketGrid");const tools=document.querySelector(".market-tools");const notice=document.getElementById("catalogNotice");const columns=detail?.querySelector(".detail-columns");if(detail){detail.hidden=false;document.getElementById("detailCategory").textContent="VISSO / REQUEST";document.getElementById("detailTitle").textContent="Подготовить запрос";document.getElementById("detailDescription").textContent="Проверьте описание задачи, оставьте контактные данные и отправьте запрос команде VISSO.";if(columns)columns.hidden=true;}if(grid)grid.hidden=true;if(tools)tools.hidden=true;if(notice)notice.hidden=true;form.scrollIntoView({behavior:"smooth",block:"center"});const name=document.getElementById("requestName");if(name)name.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-route]');if(el){e.preventDefault();route(el.dataset.route);}});
 document.getElementById('menuBtn').addEventListener('click',()=>{const nav=document.getElementById('mobileNav');const open=nav.classList.toggle('open');const button=document.getElementById('menuBtn');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');});
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
@@ -692,7 +692,7 @@ marketGrid.addEventListener("click",event=>{
  detail.scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.getElementById("detailClose").addEventListener("click",()=>{
- detail.hidden=true;catalogNotice.hidden=false;marketGrid.hidden=false;document.querySelector(".market-tools").hidden=false;filterMarket();marketGrid.scrollIntoView({behavior:"smooth",block:"start"});
+ detail.hidden=true;const columns=detail.querySelector(".detail-columns");if(columns)columns.hidden=false;catalogNotice.hidden=false;marketGrid.hidden=false;document.querySelector(".market-tools").hidden=false;filterMarket();marketGrid.scrollIntoView({behavior:"smooth",block:"start"});
 });
 let vissoAccessToken=null;
 window.addEventListener("visso-session-change",event=>{vissoAccessToken=event.detail?.accessToken||null;});
