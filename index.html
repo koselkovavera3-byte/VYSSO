@@ -579,7 +579,7 @@ window.addEventListener("visso-team-edit",(event)=>{
  teamBuilderName.value=team.name||"Моя AI-команда";teamBuilderGoal.value=team.goal||"";
  teamBuilderNew.hidden=false;renderTeamBuilder();updateTeamBuilderSummary();
  teamBuilderFeedback.textContent="Редактирование команды «"+teamBuilderName.value+"». Измените состав и сохраните.";
- route("marketplace");
+ route("packages");
  document.getElementById("teamBuilderTitle").scrollIntoView({behavior:"smooth",block:"start"});
 });
 renderTeamBuilder();updateTeamBuilderSummary();
