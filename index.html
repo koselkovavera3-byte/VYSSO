@@ -355,6 +355,11 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
   <p class="page-intro">Ваши обращения, отправленные после входа в аккаунт.</p>
   <div id="myInquiries" class="inquiry-list" aria-live="polite"><p class="auth-feedback">Загружаем ваши заявки…</p></div>
   <div class="team-management"><h3>Мои AI-команды</h3><p class="auth-feedback">Сохраняйте составы, редактируйте роли и повторно отправляйте запрос на подключение.</p><div id="myTeams" class="saved-team-list" aria-live="polite"><p class="auth-feedback">Загружаем команды…</p></div></div>
+  <section class="admin-inbox" id="adminInbox" hidden aria-live="polite">
+   <div class="eyebrow">VISSO / OWNER CONTROL</div><h3>Входящие заявки платформы</h3>
+   <p class="auth-feedback">Закрытая панель владельца. Доступ проверяется сервером при каждом запросе.</p>
+   <div id="adminInquiryList" class="admin-inquiry-list"><p class="auth-feedback">Загрузка заявок…</p></div>
+  </section>
   <button class="btn" id="signOut" type="button">Выйти из аккаунта</button>
  </div>
 </div>
@@ -805,7 +810,7 @@ function setSessionView(session){
  window.dispatchEvent(new CustomEvent("visso-session-change",{detail:{accessToken:vissoAccessToken}}));
  if(user){
   document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
-  setTimeout(()=>{loadMyInquiries();loadMyTeams();},0);
+  setTimeout(()=>{loadMyInquiries();loadMyTeams();loadAdminInquiries();},0);
  }else{
   inquiryList.replaceChildren();
   teamsList.replaceChildren();
@@ -861,6 +866,38 @@ window.addEventListener("visso-team-save",async(event)=>{
  document.getElementById("teamBuilderSave").disabled=false;
  await loadMyTeams();route("cabinet");
 });
+async function loadAdminInquiries(){
+ const panel=document.getElementById("adminInbox"), list=document.getElementById("adminInquiryList");
+ panel.hidden=true;list.textContent="Проверяем права доступа…";
+ const {data,error}=await supabase.functions.invoke("visso-admin",{body:{action:"list"}});
+ if(error||!data?.ok){
+  list.textContent=data?.error||error?.message||"Панель владельца пока недоступна.";
+  return;
+ }
+ panel.hidden=false;
+ const items=data.inquiries||[];
+ if(!items.length){list.textContent="Новых заявок пока нет.";return;}
+ list.replaceChildren();
+ const statusNames={new:"Новая",in_progress:"В работе",completed:"Завершена",spam:"Отклонена"};
+ for(const item of items){
+  const card=document.createElement("article");card.className="admin-inquiry-card";
+  const heading=document.createElement("h4");heading.textContent=item.name||"Без имени";
+  const contact=document.createElement("p");contact.textContent="Контакт: "+(item.contact||"не указан");
+  const task=document.createElement("p");task.textContent=item.task||"Задача не описана";
+  const meta=document.createElement("p");meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":"Сайт")+" · "+(statusNames[item.status]||item.status);
+  const controls=document.createElement("div");controls.className="admin-inquiry-controls";
+  const select=document.createElement("select");select.setAttribute("aria-label","Статус заявки"); 
+  [["new","Новая"],["in_progress","В работе"],["completed","Завершена"],["spam","Отклонена"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=value===item.status;select.append(option);});
+  const save=document.createElement("button");save.type="button";save.className="btn primary";save.textContent="Сохранить статус";
+  save.addEventListener("click",async()=>{
+   save.disabled=true;meta.textContent="Сохраняем статус…";
+   const {data:updated,error:updateError}=await supabase.functions.invoke("visso-admin",{body:{action:"update_status",id:item.id,status:select.value}});
+   if(updateError||!updated?.ok){meta.textContent=updated?.error||updateError?.message||"Не удалось обновить статус.";save.disabled=false;return;}
+   item.status=updated.inquiry.status;meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":"Сайт")+" · "+(statusNames[item.status]||item.status);save.disabled=false;
+  });
+  controls.append(select,save);card.append(heading,contact,task,meta,controls);list.append(card);
+ }
+}
 async function loadMyInquiries(){
  inquiryList.textContent="Загружаем заявки…";
  const {data,error}=await supabase.from("visso_inquiries")
