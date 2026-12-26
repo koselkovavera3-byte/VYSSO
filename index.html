@@ -301,7 +301,7 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
  </div>
  <div class="auth-card" id="authRecoveryPanel" hidden>
   <h3>Создать новый пароль</h3>
-  <p class="auth-feedback">Введите новый пароль для аккаунта VISSO.</p>
+  <p class="auth-feedback" id="authRecoveryFeedback" role="status" aria-live="polite">Введите новый пароль для аккаунта VISSO.</p>
   <form id="authRecoveryForm" class="auth-form">
    <label for="authNewPassword">Новый пароль</label><input id="authNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Не менее 8 символов">
    <button class="btn primary" id="authRecoverySubmit" type="submit">Сохранить новый пароль</button>
@@ -716,6 +716,7 @@ let mode="login";
 let recoveryMode=false;
 const recoveryPanel=document.getElementById("authRecoveryPanel");
 const recoveryForm=document.getElementById("authRecoveryForm");
+const recoveryFeedback=document.getElementById("authRecoveryFeedback");
 const inquiryList=document.getElementById("myInquiries");
 const teamsList=document.getElementById("myTeams");
 function setSessionView(session){
@@ -870,7 +871,7 @@ document.getElementById("signOut").addEventListener("click",async()=>{
  const {error}=await supabase.auth.signOut();feedback.textContent=error?error.message:"Вы вышли из аккаунта.";
 });
 supabase.auth.onAuthStateChange((_event,session)=>{
- if(_event==="PASSWORD_RECOVERY"){recoveryMode=true;setSessionView(session);feedback.textContent="Введите новый пароль для аккаунта VISSO.";return;}
+ if(_event==="PASSWORD_RECOVERY"){recoveryMode=true;setSessionView(session);recoveryFeedback.textContent="Введите новый пароль для аккаунта VISSO.";return;}
  if(_event==="USER_UPDATED")recoveryMode=false;
  setSessionView(session);
 });
@@ -878,15 +879,15 @@ recoveryForm.addEventListener("submit",async e=>{
  e.preventDefault();
  const button=document.getElementById("authRecoverySubmit");
  const password=document.getElementById("authNewPassword").value;
- button.disabled=true;feedback.textContent="Сохраняем новый пароль…";
+ button.disabled=true;recoveryFeedback.textContent="Сохраняем новый пароль…";
  try{
   const {error}=await supabase.auth.updateUser({password});
   if(error)throw error;
   recoveryMode=false;
   const {data:{session}}=await supabase.auth.getSession();
   setSessionView(session);
-  feedback.textContent="Пароль обновлён. Вы вошли в VISSO.";
- }catch(error){feedback.textContent=error?.message||"Не удалось обновить пароль. Откройте ссылку восстановления ещё раз.";}
+  recoveryFeedback.textContent="Пароль обновлён. Вы вошли в VISSO.";
+ }catch(error){recoveryFeedback.textContent=error?.message||"Не удалось обновить пароль. Откройте ссылку восстановления ещё раз.";}
  finally{button.disabled=false;}
 });
 const {data:{session}}=await supabase.auth.getSession();
