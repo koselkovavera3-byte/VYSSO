@@ -747,12 +747,12 @@ const teamsList=document.getElementById("myTeams");
 let accountDataLoadTimer=null;
 function setSessionView(session){
  const user=session?.user;
- if(recoveryMode){loginPanel.hidden=true;accountPanel.hidden=true;recoveryPanel.hidden=false;return;}
- recoveryPanel.hidden=true;
- loginPanel.hidden=!!user;accountPanel.hidden=!user;
  vissoAccessToken=session?.access_token||null;
  window.dispatchEvent(new CustomEvent("visso-session-change",{detail:{accessToken:vissoAccessToken}}));
  if(accountDataLoadTimer!==null){clearTimeout(accountDataLoadTimer);accountDataLoadTimer=null;}
+ if(recoveryMode){loginPanel.hidden=true;accountPanel.hidden=true;recoveryPanel.hidden=false;return;}
+ recoveryPanel.hidden=true;
+ loginPanel.hidden=!!user;accountPanel.hidden=!user;
  if(user){
   document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
   const scheduledAccessToken=vissoAccessToken;
