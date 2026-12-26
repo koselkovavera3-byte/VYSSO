@@ -231,7 +231,31 @@ body{background:radial-gradient(ellipse at 82% 4%,#dce4ff 0,transparent 34%),lin
 </section>
 <div class="empty" id="studioNote">После получения брифа команда уточнит объём, формат результата, сроки и стоимость до начала работ.</div>
 </section>
-<section class="page" id="integrations"><div class="eyebrow">VISSO / Integration Center</div><h1>Integration Center</h1><p class="page-intro">Подключайте привычные системы к единому рабочему пространству. Карточка сервиса не означает, что интеграция уже активна.</p><div class="grid" style="margin-top:32px"><div class="tile"><h3>Telegram</h3><p>Мессенджер и уведомления · планируется</p></div><div class="tile"><h3>Bitrix24</h3><p>CRM и бизнес-процессы · планируется</p></div><div class="tile"><h3>Yandex</h3><p>Сервисы экосистемы · планируется</p></div><div class="tile"><h3>amoCRM</h3><p>Работа с клиентами · планируется</p></div><div class="tile"><h3>API / Webhook</h3><p>Связь с внешними системами · планируется</p></div><div class="tile"><h3>VK / Email / Sheets</h3><p>Каналы и рабочие данные · планируется</p></div></div><div class="empty">Подключение появится после реализации безопасной авторизации, проверки соединения и управления разрешениями.</div></section>
+<section class="page" id="integrations">
+<div class="eyebrow">VISSO / Integration Center</div><h1>Integration Center</h1>
+<p class="page-intro">Центр подключений VISSO. Выберите систему, чтобы посмотреть сценарии интеграции и отправить запрос на подключение.</p>
+<div class="grid" id="integrationGrid" style="margin-top:32px">
+<button class="tile integration-card" type="button" data-integration="telegram"><span class="market-meta">MESSAGING</span><h3>Telegram</h3><p>Бот, входящие обращения, уведомления и поддержка.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="bitrix"><span class="market-meta">CRM</span><h3>Битрикс24</h3><p>Лиды, сделки, контакты и задачи.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="yandex"><span class="market-meta">ECOSYSTEM</span><h3>Яндекс</h3><p>Почта, Диск и другие рабочие сервисы экосистемы.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="webhook"><span class="market-meta">AUTOMATION</span><h3>Webhook</h3><p>События и передача данных между системами.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="api"><span class="market-meta">DEVELOPERS</span><h3>API</h3><p>Интеграция собственных сервисов и внутренних систем.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="ai"><span class="market-meta">AI PROVIDERS</span><h3>AI-провайдеры</h3><p>Подключение моделей и управление доступом к ним.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="storage"><span class="market-meta">STORAGE</span><h3>Хранилища</h3><p>Файлы, документы и рабочие материалы.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="amocrm"><span class="market-meta">CRM</span><h3>amoCRM</h3><p>Воронка продаж, контакты и история коммуникаций.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="sheets"><span class="market-meta">WORKSPACE</span><h3>Google Sheets</h3><p>Таблицы, отчёты и обмен структурированными данными.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="vk"><span class="market-meta">SOCIAL</span><h3>VK</h3><p>Сообщения сообщества, обращения и публикации.</p><span class="status-note">Планируется · не подключено</span></button>
+<button class="tile integration-card" type="button" data-integration="email"><span class="market-meta">COMMUNICATION</span><h3>Email</h3><p>Входящие письма, уведомления и подготовка ответов.</p><span class="status-note">Планируется · не подключено</span></button>
+</div>
+<section class="service-detail" id="integrationDetail" hidden aria-live="polite">
+<button class="detail-close" id="integrationDetailClose" type="button">← Ко всем интеграциям</button>
+<div class="eyebrow" id="integrationCategory">VISSO / CONNECTOR</div><h2 id="integrationTitle"></h2><p id="integrationDescription"></p>
+<h3>Возможные сценарии</h3><ul id="integrationIncludes"></ul>
+<p class="status-note">Статус: интеграция ещё не подключена. Запрос не выдаёт доступ к вашему аккаунту и не запускает настройку автоматически. Перед подключением потребуются безопасная авторизация, согласование разрешений и тест соединения.</p>
+<button class="btn primary" id="integrationRequest" type="button">Запросить подключение</button>
+</section>
+<div class="empty" id="integrationNote">Безопасность прежде всего: токены и пароли не отправляйте в форму заявки. Настройка подключения должна проходить через защищённую авторизацию конкретного сервиса.</div>
+</section>
 <section class="page" id="cabinet"><div class="eyebrow">VISSO / Personal Cabinet</div><h1>Personal Cabinet</h1><p class="page-intro">Личное пространство для заказов, сервисов, интеграций и настроек аккаунта.</p><div class="empty">Личный кабинет появится после подключения авторизации и серверного хранения данных. Сейчас вход и оплата не имитируются.</div></section>
 </main><footer class="shell footer"><span>© 2026 VISSO. Digital Business Platform.</span><span>Платформа в разработке · Функции обозначены честно</span></footer>
 <script>
@@ -242,6 +266,46 @@ document.getElementById('menuBtn').addEventListener('click',()=>document.getElem
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
 
 
+
+const integrationProfiles={
+ telegram:{category:"MESSAGING / МЕССЕНДЖЕР",title:"Telegram",description:"Связь с клиентами и командой через Telegram-бота и уведомления.",includes:["Приём входящих обращений и передача их в рабочий процесс","Уведомления о новых заявках и изменении статусов","Передача диалога оператору или ответственному сотруднику","Настройка команд бота и сценариев ответа"]},
+ bitrix:{category:"CRM / БИЗНЕС-ПРОЦЕССЫ",title:"Битрикс24",description:"Обмен данными между VISSO и CRM для поддержки процессов продаж и обслуживания.",includes:["Создание и обновление лидов и контактов","Передача задач и статусов","Синхронизация согласованных полей","Сценарии уведомлений и маршрутизации обращений"]},
+ yandex:{category:"ECOSYSTEM / ЯНДЕКС",title:"Сервисы Яндекса",description:"Подключение выбранных рабочих сервисов Яндекса по отдельным сценариям.",includes:["Работа с корпоративной почтой","Обмен файлами через облачное хранилище","Использование выбранных сервисов экосистемы","Настройка прав доступа к данным"]},
+ webhook:{category:"AUTOMATION / EVENTS",title:"Webhook",description:"Передача событий между VISSO и внешними системами по согласованному контракту.",includes:["Входящие события от внешних систем","Исходящие уведомления о событиях","Проверка подписи и источника запроса","Повторная доставка и журналирование ошибок"]},
+ api:{category:"DEVELOPERS / API",title:"API",description:"Интерфейс для интеграции VISSO с внутренними продуктами и сервисами компании.",includes:["Описание методов и форматов данных","Аутентификация и разграничение прав","Ограничение частоты запросов","Тестовая среда и обработка ошибок"]},
+ ai:{category:"AI PROVIDERS / МОДЕЛИ",title:"AI-провайдеры",description:"Подключение моделей искусственного интеллекта с контролем доступа и конфигурации.",includes:["Выбор провайдера и модели","Хранение ключей только на серверной стороне","Лимиты использования и контроль затрат","Проверка ответов и журналирование вызовов"]},
+ storage:{category:"STORAGE / ФАЙЛЫ",title:"Хранилища",description:"Работа с документами и файлами в выбранном корпоративном хранилище.",includes:["Загрузка и получение файлов по разрешённым правилам","Организация папок и метаданных","Контроль доступа к документам","Ссылки на файлы и аудит операций"]},
+ amocrm:{category:"CRM / SALES",title:"amoCRM",description:"Связь с воронкой продаж и историей взаимодействия с клиентами.",includes:["Создание и обновление сделок","Передача контактов и примечаний","Обновление этапов воронки","Уведомления ответственным менеджерам"]},
+ sheets:{category:"WORKSPACE / TABLES",title:"Google Sheets",description:"Обмен табличными данными и подготовка отчётности.",includes:["Чтение и запись согласованных диапазонов","Передача результатов в таблицы","Подготовка сводок и отчётов","Ограничение доступа к конкретным документам"]},
+ vk:{category:"SOCIAL / VK",title:"VK",description:"Обработка обращений и сценарии взаимодействия с сообществами VK.",includes:["Приём сообщений сообщества","Классификация входящих обращений","Подготовка ответов для проверки","Передача обращений ответственному сотруднику"]},
+ email:{category:"COMMUNICATION / EMAIL",title:"Email",description:"Поддержка деловой переписки и уведомлений через выбранный почтовый сервис.",includes:["Получение писем из разрешённого ящика","Подготовка черновиков ответов","Уведомления о важных письмах","Маршрутизация по темам и ответственным"]}
+};
+let selectedIntegration=null;
+document.querySelectorAll("[data-integration]").forEach(btn=>btn.addEventListener("click",()=>{
+ selectedIntegration=integrationProfiles[btn.dataset.integration];if(!selectedIntegration)return;
+ document.getElementById("integrationCategory").textContent=selectedIntegration.category;
+ document.getElementById("integrationTitle").textContent=selectedIntegration.title;
+ document.getElementById("integrationDescription").textContent=selectedIntegration.description;
+ const ul=document.getElementById("integrationIncludes");ul.replaceChildren();
+ selectedIntegration.includes.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.append(li);});
+ document.getElementById("integrationGrid").hidden=true;
+ document.getElementById("integrationNote").hidden=true;
+ document.getElementById("integrationDetail").hidden=false;
+}));
+function closeIntegrationDetail(){
+ document.getElementById("integrationDetail").hidden=true;
+ document.getElementById("integrationGrid").hidden=false;
+ document.getElementById("integrationNote").hidden=false;
+}
+document.getElementById("integrationDetailClose").addEventListener("click",closeIntegrationDetail);
+document.getElementById("integrationRequest").addEventListener("click",()=>{
+ if(!selectedIntegration)return;
+ route("marketplace");
+ const task=document.getElementById("requestTask");
+ if(task)task.value="Запрос из VISSO Integration Center: подключение "+selectedIntegration.title+". Интересуют сценарии: "+selectedIntegration.includes.join("; ")+". Прошу уточнить безопасный способ авторизации, необходимые разрешения и этапы настройки.";
+ const feedback=document.getElementById("requestFeedback");
+ if(feedback)feedback.textContent="Интеграция выбрана. Заполните имя и контакт, затем отправьте запрос. Не указывайте пароли и API-ключи.";
+});
 
 const studioServices={
  design:{category:"DESIGN STUDIO / ДИЗАЙН",title:"Дизайн и брендинг",description:"Подготовка визуальной системы и материалов, которые помогают бизнесу выглядеть узнаваемо и последовательно.",includes:["Логотип и базовая айдентика","Цветовая палитра, типографика и визуальные правила","Баннеры и макеты для социальных сетей","Дизайн лендинга или отдельных веб-экранов","Презентации, коммерческие предложения и рекламные материалы"]},
