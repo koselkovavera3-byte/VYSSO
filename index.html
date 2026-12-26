@@ -470,22 +470,6 @@ document.getElementById("packageRequest").addEventListener("click",()=>{
  if(feedback)feedback.textContent="Пакет выбран. Заполните имя и контакт, затем отправьте запрос.";
 });
 
-teamBuilderFeedback.textContent="Выбор очищен.";
-});
-teamBuilderRequest.addEventListener("click",()=>{
- const names=[...teamBuilderSelected].map(id=>employeeProfiles[id]?.title).filter(Boolean);
- if(!names.length)return;
- const goal=document.getElementById("teamBuilderGoal").value.trim();
- const task=["Хочу собрать индивидуальную AI-команду VISSO.", "Состав команды:",...names.map((name,index)=>(index+1)+". "+name),goal?"Главная задача команды: "+goal:"","Прошу уточнить сценарии работы, интеграции, сроки и стоимость. До согласования никаких внешних действий от имени компании не выполнять."].filter(Boolean).join("\n");
- route("marketplace");
- const requestTask=document.getElementById("requestTask");
- if(requestTask)requestTask.value=task;
- const feedback=document.getElementById("requestFeedback");
- if(feedback)feedback.textContent="Состав команды подготовлен. Заполните имя и контакт, затем отправьте одну заявку.";
- teamBuilderFeedback.textContent="Состав перенесён в форму заявки. Для отправки заполните контактные данные.";
-});
-renderTeamBuilder();updateTeamBuilderSummary();
-
 const employeeProfiles={
  sales:{category:"SALES / ПРОДАЖИ",title:"Менеджер по продажам (AI Sales Manager)",description:"Помогает команде обрабатывать входящие запросы и поддерживать порядок в воронке продаж.",tasks:["Классифицировать обращение и извлекать потребность клиента","Подготавливать персональный черновик ответа","Формировать краткую сводку по сделке и следующий рекомендуемый шаг","Передавать решение менеджеру для подтверждения"]},
  lead:{category:"SALES / ЛИДЫ",title:"Специалист по квалификации заявок (Lead Qualification Agent)",description:"Помогает оценивать входящие лиды по заданным критериям и приоритетам.",tasks:["Собирать сведения из предоставленной заявки","Сопоставлять лид с ICP и критериями квалификации","Формировать список уточняющих вопросов","Готовить приоритет и обоснование для менеджера"]},
@@ -589,14 +573,19 @@ const employeeProfiles={
   customereducation:{category:"OPERATIONS · CUSTOMER EDUCATION",title:"Специалист по обучению клиентов",description:"Создаёт инструкции, FAQ и обучающие сценарии для пользователей продукта или сервиса.",tasks:["Проектировать FAQ, инструкции и пошаговые руководства","Объяснять функции продукта простым языком","Готовить сценарии вводного обучения и проверки понимания","Обновлять материалы только на основе подтверждённых изменений продукта"]}
 };
 
-// VISSO custom AI team builder — selection is local until the user submits the inquiry.
+// VISSO custom AI team builder.
 const teamBuilderSelected=new Set();
+let teamBuilderEditingId=null;
 const teamBuilderList=document.getElementById("teamBuilderList");
 const teamBuilderSearch=document.getElementById("teamBuilderSearch");
 const teamBuilderCount=document.getElementById("teamBuilderCount");
 const teamBuilderSummary=document.getElementById("teamBuilderSummary");
 const teamBuilderRequest=document.getElementById("teamBuilderRequest");
+const teamBuilderSave=document.getElementById("teamBuilderSave");
 const teamBuilderFeedback=document.getElementById("teamBuilderFeedback");
+const teamBuilderName=document.getElementById("teamBuilderName");
+const teamBuilderGoal=document.getElementById("teamBuilderGoal");
+const teamBuilderNew=document.getElementById("teamBuilderNew");
 function renderTeamBuilder(){
  const q=(teamBuilderSearch.value||"").trim().toLocaleLowerCase("ru");
  const cards=[...document.querySelectorAll(".employee-card")];
@@ -625,13 +614,49 @@ function updateTeamBuilderSummary(){
  const ids=[...teamBuilderSelected];
  teamBuilderCount.textContent="Выбрано: "+ids.length;
  teamBuilderRequest.disabled=ids.length===0;
+ teamBuilderSave.disabled=ids.length===0;
+ teamBuilderSave.textContent=teamBuilderEditingId?"Сохранить изменения":"Сохранить команду в кабинете";
  if(!ids.length){teamBuilderSummary.textContent="Пока никого не выбрали.";return;}
  const names=ids.map(id=>employeeProfiles[id]?.title).filter(Boolean);
  teamBuilderSummary.textContent=names.slice(0,5).join(" · ")+(names.length>5?" и ещё "+(names.length-5):"");
 }
 teamBuilderSearch.addEventListener("input",renderTeamBuilder);
 document.getElementById("teamBuilderClear").addEventListener("click",()=>{
- teamBuilderSelected.clear();renderTeamBuilder();updateTeamBuilderSummary();
+ teamBuilderSelected.clear();renderTeamBuilder();updateTeamBuilderSummary();teamBuilderFeedback.textContent="Выбор очищен.";
+});
+teamBuilderRequest.addEventListener("click",()=>{
+ const names=[...teamBuilderSelected].map(id=>employeeProfiles[id]?.title).filter(Boolean);
+ if(!names.length)return;
+ const goal=teamBuilderGoal.value.trim();
+ const task=["Хочу собрать индивидуальную AI-команду VISSO: "+(teamBuilderName.value.trim()||"Моя AI-команда")+".","Состав команды:",...names.map((name,index)=>(index+1)+". "+name),goal?"Главная задача команды: "+goal:"","Прошу уточнить сценарии работы, интеграции, сроки и стоимость. До согласования никаких внешних действий от имени компании не выполнять."].filter(Boolean).join("\n");
+ route("marketplace");
+ const requestTask=document.getElementById("requestTask");
+ if(requestTask)requestTask.value=task;
+ const feedback=document.getElementById("requestFeedback");
+ if(feedback)feedback.textContent="Состав команды подготовлен. Заполните имя и контакт, затем отправьте одну заявку.";
+ teamBuilderFeedback.textContent="Состав перенесён в форму заявки. Для отправки заполните контактные данные.";
+});
+teamBuilderSave.addEventListener("click",()=>{
+ if(!teamBuilderSelected.size)return;
+ const name=teamBuilderName.value.trim();
+ if(name.length<2){teamBuilderFeedback.textContent="Введите название команды (не менее 2 символов).";teamBuilderName.focus();return;}
+ window.dispatchEvent(new CustomEvent("visso-team-save",{detail:{id:teamBuilderEditingId,name,employee_ids:[...teamBuilderSelected],goal:teamBuilderGoal.value.trim()}}));
+});
+teamBuilderNew.addEventListener("click",()=>{
+ teamBuilderEditingId=null;teamBuilderSelected.clear();teamBuilderName.value="Моя AI-команда";teamBuilderGoal.value="";
+ teamBuilderNew.hidden=true;renderTeamBuilder();updateTeamBuilderSummary();teamBuilderFeedback.textContent="Новая команда: выберите специалистов и сохраните состав.";
+});
+window.addEventListener("visso-team-edit",(event)=>{
+ const team=event.detail?.team;if(!team)return;
+ teamBuilderEditingId=team.id;teamBuilderSelected.clear();
+ (team.employee_ids||[]).forEach(id=>{if(employeeProfiles[id])teamBuilderSelected.add(id);});
+ teamBuilderName.value=team.name||"Моя AI-команда";teamBuilderGoal.value=team.goal||"";
+ teamBuilderNew.hidden=false;renderTeamBuilder();updateTeamBuilderSummary();
+ teamBuilderFeedback.textContent="Редактирование команды «"+teamBuilderName.value+"». Измените состав и сохраните.";
+ route("marketplace");
+ document.getElementById("teamBuilderTitle").scrollIntoView({behavior:"smooth",block:"start"});
+});
+renderTeamBuilder();updateTeamBuilderSummary();
 
 
 let employeeFilter="all";
