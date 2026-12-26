@@ -727,7 +727,6 @@ function setSessionView(session){
  vissoAccessToken=session?.access_token||null;
  window.dispatchEvent(new CustomEvent("visso-session-change",{detail:{accessToken:vissoAccessToken}}));
  if(user){
-  route("cabinet");
   document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
   setTimeout(()=>{loadMyInquiries();loadMyTeams();loadAdminInquiries();},0);
  }else{
@@ -871,9 +870,10 @@ document.getElementById("signOut").addEventListener("click",async()=>{
  const {error}=await supabase.auth.signOut();feedback.textContent=error?error.message:"Вы вышли из аккаунта.";
 });
 supabase.auth.onAuthStateChange((_event,session)=>{
- if(_event==="PASSWORD_RECOVERY"){recoveryMode=true;setSessionView(session);recoveryFeedback.textContent="Введите новый пароль для аккаунта VISSO.";return;}
+ if(_event==="PASSWORD_RECOVERY"){recoveryMode=true;route("cabinet");setSessionView(session);recoveryFeedback.textContent="Введите новый пароль для аккаунта VISSO.";return;}
  if(_event==="USER_UPDATED")recoveryMode=false;
  setSessionView(session);
+ if(_event==="SIGNED_IN"&&!recoveryMode)route("cabinet");
 });
 recoveryForm.addEventListener("submit",async e=>{
  e.preventDefault();
