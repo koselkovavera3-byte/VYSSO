@@ -46,7 +46,7 @@ Supabase stores inquiry and saved-team records. Browser code uses only the publi
 ## Verification status — read before treating features as production-ready
 
 **Verified**
-- A real test inquiry submitted through the website was confirmed in `public.visso_inquiries`.
+- One real anonymous test inquiry submitted through the website was confirmed in `public.visso_inquiries` (`user_id` is null). This verifies the public intake path only; it does not verify authenticated inquiry ownership or cabinet history.
 - Database policies and grants were inspected.
 - Edge Function deployments and their server-side token-validation logic were inspected.
 - The latest `index.html` passed static JavaScript syntax checks; internal element references and section links were checked.
