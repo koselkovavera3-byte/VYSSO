@@ -797,6 +797,7 @@ const form=document.getElementById("authForm"), feedback=document.getElementById
 const submit=document.getElementById("authSubmit"), loginPanel=document.getElementById("authPanel"), accountPanel=document.getElementById("accountPanel");
 let mode="login";
 const inquiryList=document.getElementById("myInquiries");
+const teamsList=document.getElementById("myTeams");
 function setSessionView(session){
  const user=session?.user;
  loginPanel.hidden=!!user;accountPanel.hidden=!user;
@@ -804,11 +805,62 @@ function setSessionView(session){
  window.dispatchEvent(new CustomEvent("visso-session-change",{detail:{accessToken:vissoAccessToken}}));
  if(user){
   document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
-  setTimeout(()=>loadMyInquiries(),0);
+  setTimeout(()=>{loadMyInquiries();loadMyTeams();},0);
  }else{
   inquiryList.replaceChildren();
+  teamsList.replaceChildren();
  }
 }
+async function loadMyTeams(){
+ teamsList.textContent="Загружаем сохранённые команды…";
+ const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"list"}});
+ if(error||!data?.ok){teamsList.textContent=data?.error||error?.message||"Не удалось загрузить команды.";return;}
+ const teams=data.teams||[];
+ if(!teams.length){teamsList.innerHTML='<div class="saved-team-empty">У вас пока нет сохранённых команд. Соберите первую в разделе «Маркетплейс».</div>';return;}
+ teamsList.replaceChildren();
+ const titles=new Map([...document.querySelectorAll(".employee-card")].map(card=>[card.dataset.employee,card.querySelector("h3")?.textContent||card.dataset.employee]));
+ teams.forEach(team=>{
+  const card=document.createElement("article");card.className="saved-team-card";
+  const title=document.createElement("h4");title.textContent=team.name;
+  const roles=document.createElement("p");roles.textContent=(team.employee_ids||[]).map(id=>titles.get(id)||id).join(" · ");
+  const goal=document.createElement("p");goal.textContent=team.goal?"Задача: "+team.goal:"Главная задача не указана.";
+  const meta=document.createElement("p");meta.textContent="Обновлена: "+new Date(team.updated_at).toLocaleString("ru-RU");
+  const actions=document.createElement("div");actions.className="saved-team-actions";
+  const edit=document.createElement("button");edit.type="button";edit.className="btn primary";edit.textContent="Редактировать";
+  edit.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("visso-team-edit",{detail:{team}})));
+  const repeat=document.createElement("button");repeat.type="button";repeat.className="btn";repeat.textContent="Повторить заказ";
+  repeat.addEventListener("click",()=>{
+   const task=["Повторный запрос по сохранённой AI-команде VISSO: "+team.name+".","Состав команды:",...(team.employee_ids||[]).map((id,index)=>(index+1)+". "+(titles.get(id)||id)),team.goal?"Главная задача: "+team.goal:"","Прошу обсудить подключение, текущую конфигурацию, сроки и стоимость."].filter(Boolean).join("\n");
+   route("marketplace");const field=document.getElementById("requestTask");if(field)field.value=task;
+   const feedback=document.getElementById("requestFeedback");if(feedback)feedback.textContent="Состав сохранённой команды добавлен в заявку. Заполните имя и контакт.";
+  });
+  const remove=document.createElement("button");remove.type="button";remove.className="btn";remove.textContent="Удалить";
+  remove.addEventListener("click",async()=>{
+   if(!window.confirm("Удалить команду «"+team.name+"»?"))return;
+   remove.disabled=true;
+   const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action:"delete",id:team.id}});
+   if(error||!data?.ok){remove.disabled=false;meta.textContent=data?.error||error?.message||"Не удалось удалить команду.";return;}
+   await loadMyTeams();
+  });
+  actions.append(edit,repeat,remove);card.append(title,roles,goal,meta,actions);teamsList.append(card);
+ });
+}
+window.addEventListener("visso-team-save",async(event)=>{
+ const detail=event.detail||{};
+ const {data:sessionData}=await supabase.auth.getSession();
+ if(!sessionData.session){document.getElementById("teamBuilderFeedback").textContent="Чтобы сохранять команды, войдите в аккаунт VISSO.";route("cabinet");return;}
+ const action=detail.id?"update":"create";
+ document.getElementById("teamBuilderSave").disabled=true;
+ document.getElementById("teamBuilderFeedback").textContent="Сохраняем команду в вашем аккаунте…";
+ const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action,id:detail.id||undefined,name:detail.name,employee_ids:detail.employee_ids,goal:detail.goal}});
+ if(error||!data?.ok){
+  document.getElementById("teamBuilderFeedback").textContent=data?.error||error?.message||"Не удалось сохранить команду.";
+  document.getElementById("teamBuilderSave").disabled=false;return;
+ }
+ document.getElementById("teamBuilderFeedback").textContent="Команда «"+data.team.name+"» сохранена в вашем личном кабинете.";
+ document.getElementById("teamBuilderSave").disabled=false;
+ await loadMyTeams();route("cabinet");
+});
 async function loadMyInquiries(){
  inquiryList.textContent="Загружаем заявки…";
  const {data,error}=await supabase.from("visso_inquiries")
