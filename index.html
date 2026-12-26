@@ -744,6 +744,7 @@ const recoveryForm=document.getElementById("authRecoveryForm");
 const recoveryFeedback=document.getElementById("authRecoveryFeedback");
 const inquiryList=document.getElementById("myInquiries");
 const teamsList=document.getElementById("myTeams");
+let accountDataLoadTimer=null;
 function setSessionView(session){
  const user=session?.user;
  if(recoveryMode){loginPanel.hidden=true;accountPanel.hidden=true;recoveryPanel.hidden=false;return;}
@@ -751,9 +752,14 @@ function setSessionView(session){
  loginPanel.hidden=!!user;accountPanel.hidden=!user;
  vissoAccessToken=session?.access_token||null;
  window.dispatchEvent(new CustomEvent("visso-session-change",{detail:{accessToken:vissoAccessToken}}));
+ if(accountDataLoadTimer!==null){clearTimeout(accountDataLoadTimer);accountDataLoadTimer=null;}
  if(user){
   document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
-  setTimeout(()=>{loadMyInquiries();loadMyTeams();loadAdminInquiries();},0);
+  accountDataLoadTimer=setTimeout(()=>{
+   accountDataLoadTimer=null;
+   if(!vissoAccessToken||!supabase.auth.getSession) return;
+   Promise.allSettled([loadMyInquiries(),loadMyTeams(),loadAdminInquiries()]);
+  },0);
  }else{
   inquiryList.replaceChildren();
   teamsList.replaceChildren();
