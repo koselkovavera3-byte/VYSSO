@@ -347,7 +347,7 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 <script>
 const pages=[...document.querySelectorAll('.page')];
 function route(id){const target=document.getElementById(id)||document.getElementById('home');pages.forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===target.id));document.getElementById('mobileNav').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');document.getElementById('menuBtn').setAttribute('aria-label','Открыть меню');if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id);window.scrollTo({top:0,behavior:'smooth'});}
-function showRequestForm(){const form=document.getElementById("requestForm");if(!form)return;route("marketplace");const detail=document.getElementById("serviceDetail");const grid=document.getElementById("marketGrid");const tools=document.querySelector(".market-tools");const notice=document.getElementById("catalogNotice");const columns=detail?.querySelector(".detail-columns");if(detail){detail.hidden=false;document.getElementById("detailCategory").textContent="VISSO / REQUEST";document.getElementById("detailTitle").textContent="Подготовить запрос";document.getElementById("detailDescription").textContent="Проверьте описание задачи, оставьте контактные данные и отправьте запрос команде VISSO.";if(columns)columns.hidden=true;}if(grid)grid.hidden=true;if(tools)tools.hidden=true;if(notice)notice.hidden=true;form.scrollIntoView({behavior:"smooth",block:"center"});const name=document.getElementById("requestName");if(name)name.focus({preventScroll:true});}
+function showRequestForm(source="marketplace"){vissoRequestSource=source==="marketplace"||source==="other"||source==="website"?source:"marketplace";const form=document.getElementById("requestForm");if(!form)return;route("marketplace");const detail=document.getElementById("serviceDetail");const grid=document.getElementById("marketGrid");const tools=document.querySelector(".market-tools");const notice=document.getElementById("catalogNotice");const columns=detail?.querySelector(".detail-columns");if(detail){detail.hidden=false;document.getElementById("detailCategory").textContent="VISSO / REQUEST";document.getElementById("detailTitle").textContent="Подготовить запрос";document.getElementById("detailDescription").textContent="Проверьте описание задачи, оставьте контактные данные и отправьте запрос команде VISSO.";if(columns)columns.hidden=true;}if(grid)grid.hidden=true;if(tools)tools.hidden=true;if(notice)notice.hidden=true;form.scrollIntoView({behavior:"smooth",block:"center"});const name=document.getElementById("requestName");if(name)name.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-route]');if(el){e.preventDefault();route(el.dataset.route);}});
 document.getElementById('menuBtn').addEventListener('click',()=>{const nav=document.getElementById('mobileNav');const open=nav.classList.toggle('open');const button=document.getElementById('menuBtn');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');});
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
@@ -392,7 +392,7 @@ document.getElementById("integrationRequest").addEventListener("click",()=>{
  if(task)task.value="Запрос из VISSO Integration Center: подключение "+selectedIntegration.title+". Интересуют сценарии: "+selectedIntegration.includes.join("; ")+". Прошу уточнить безопасный способ авторизации, необходимые разрешения и этапы настройки.";
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Интеграция выбрана. Заполните имя и контакт, затем отправьте запрос. Не указывайте пароли и API-ключи.";
- showRequestForm();
+ showRequestForm("other");
 });
 
 const studioServices={
@@ -425,7 +425,7 @@ document.getElementById("studioRequest").addEventListener("click",()=>{
  if(task)task.value="Запрос из VISSO Creative Studio: "+selectedStudio.title+". Интересует: "+selectedStudio.includes.join("; ")+". Прошу уточнить формат результата, сроки и стоимость.";
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Направление выбрано. Заполните имя и контакт, затем отправьте запрос.";
- showRequestForm();
+ showRequestForm("other");
 });
 
 const packageProfiles={
@@ -458,7 +458,7 @@ document.getElementById("packageRequest").addEventListener("click",()=>{
  if(task)task.value="Интересует подключение пакета VISSO: "+selectedPackage.title+". Прошу обсудить состав, интеграции, сроки и стоимость.";
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Пакет выбран. Заполните имя и контакт, затем отправьте запрос.";
- showRequestForm();
+ showRequestForm("other");
 });
 
 const employeeProfiles={
@@ -558,7 +558,7 @@ teamBuilderRequest.addEventListener("click",()=>{
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Состав команды подготовлен. Заполните имя и контакт, затем отправьте одну заявку.";
  teamBuilderFeedback.textContent="Состав перенесён в форму заявки. Для отправки заполните контактные данные.";
- showRequestForm();
+ showRequestForm("other");
 });
 teamBuilderSave.addEventListener("click",()=>{
  if(!teamBuilderSelected.size)return;
@@ -639,6 +639,7 @@ document.getElementById("employeeRequest").addEventListener("click",()=>{
  const tasks=[...document.querySelectorAll("#employeeDetailTasks li")].map(item=>item.textContent.trim()).filter(Boolean);
  if(!title)return;
  document.getElementById("employeeDetail").hidden=true;
+ vissoRequestSource="other";
  route("marketplace");
  const field=document.getElementById("requestTask");
  if(field)field.value=[
@@ -694,6 +695,7 @@ marketGrid.addEventListener("click",event=>{
 document.getElementById("detailClose").addEventListener("click",()=>{
  detail.hidden=true;const columns=detail.querySelector(".detail-columns");if(columns)columns.hidden=false;catalogNotice.hidden=false;marketGrid.hidden=false;document.querySelector(".market-tools").hidden=false;filterMarket();marketGrid.scrollIntoView({behavior:"smooth",block:"start"});
 });
+let vissoRequestSource="marketplace";
 let vissoAccessToken=null;
 window.addEventListener("visso-session-change",event=>{vissoAccessToken=event.detail?.accessToken||null;});
 
@@ -706,7 +708,7 @@ document.getElementById("requestForm").addEventListener("submit",async event=>{
   name:document.getElementById("requestName").value.trim(),
   contact:document.getElementById("requestContact").value.trim(),
   task:document.getElementById("requestTask").value.trim(),
-  source:"marketplace"
+  source:vissoRequestSource
  };
  button.disabled=true;button.textContent="Отправляем…";feedback.textContent="Отправляем запрос защищённо…";
  try{
@@ -777,7 +779,7 @@ async function loadMyTeams(){
    const task=["Повторный запрос по сохранённой AI-команде VISSO: "+team.name+".","Состав команды:",...(team.employee_ids||[]).map((id,index)=>(index+1)+". "+(titles.get(id)||id)),team.goal?"Главная задача: "+team.goal:"","Прошу обсудить подключение, текущую конфигурацию, сроки и стоимость."].filter(Boolean).join("\n");
    route("marketplace");const field=document.getElementById("requestTask");if(field)field.value=task;
    const feedback=document.getElementById("requestFeedback");if(feedback)feedback.textContent="Состав сохранённой команды добавлен в заявку. Заполните имя и контакт.";
-   showRequestForm();
+   showRequestForm("other");
   });
   const remove=document.createElement("button");remove.type="button";remove.className="btn";remove.textContent="Удалить";
   remove.addEventListener("click",async()=>{
@@ -824,7 +826,7 @@ async function loadAdminInquiries(){
   const heading=document.createElement("h4");heading.textContent=item.name||"Без имени";
   const contact=document.createElement("p");contact.textContent="Контакт: "+(item.contact||"не указан");
   const task=document.createElement("p");task.textContent=item.task||"Задача не описана";
-  const meta=document.createElement("p");meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":"Сайт")+" · "+(statusNames[item.status]||item.status);
+  const meta=document.createElement("p");meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":item.source==="other"?"Другие разделы":"Сайт")+" · "+(statusNames[item.status]||item.status);
   const controls=document.createElement("div");controls.className="admin-inquiry-controls";
   const select=document.createElement("select");select.setAttribute("aria-label","Статус заявки"); 
   [["new","Новая"],["in_progress","В работе"],["completed","Завершена"],["spam","Отклонена"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=value===item.status;select.append(option);});
