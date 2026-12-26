@@ -353,6 +353,7 @@ document.getElementById('menuBtn').addEventListener('click',()=>{const nav=docum
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const nav=document.getElementById('mobileNav');if(!nav.classList.contains('open'))return;nav.classList.remove('open');const button=document.getElementById('menuBtn');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Открыть меню');button.focus();});
 document.addEventListener('click',e=>{const nav=document.getElementById('mobileNav');const button=document.getElementById('menuBtn');if(!nav.classList.contains('open')||nav.contains(e.target)||button.contains(e.target))return;nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Открыть меню');});
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
+if(location.hash)route(location.hash.slice(1));
 
 
 
