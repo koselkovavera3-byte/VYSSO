@@ -390,6 +390,7 @@ function closeIntegrationDetail(){
 document.getElementById("integrationDetailClose").addEventListener("click",closeIntegrationDetail);
 document.getElementById("integrationRequest").addEventListener("click",()=>{
  if(!selectedIntegration)return;
+ closeIntegrationDetail();
  route("marketplace");
  const task=document.getElementById("requestTask");
  if(task)task.value="Запрос из VISSO Integration Center: подключение "+selectedIntegration.title+". Интересуют сценарии: "+selectedIntegration.includes.join("; ")+". Прошу уточнить безопасный способ авторизации, необходимые разрешения и этапы настройки.";
@@ -423,6 +424,7 @@ function closeStudioDetail(){
 document.getElementById("studioDetailClose").addEventListener("click",closeStudioDetail);
 document.getElementById("studioRequest").addEventListener("click",()=>{
  if(!selectedStudio)return;
+ closeStudioDetail();
  route("marketplace");
  const task=document.getElementById("requestTask");
  if(task)task.value="Запрос из VISSO Creative Studio: "+selectedStudio.title+". Интересует: "+selectedStudio.includes.join("; ")+". Прошу уточнить формат результата, сроки и стоимость.";
@@ -456,6 +458,7 @@ function closePackageDetail(){
 document.getElementById("packageDetailClose").addEventListener("click",closePackageDetail);
 document.getElementById("packageRequest").addEventListener("click",()=>{
  if(!selectedPackage)return;
+ closePackageDetail();
  route("marketplace");
  const task=document.getElementById("requestTask");
  if(task)task.value="Интересует подключение пакета VISSO: "+selectedPackage.title+". Прошу обсудить состав, интеграции, сроки и стоимость.";
@@ -641,7 +644,7 @@ document.getElementById("employeeRequest").addEventListener("click",()=>{
  const description=document.getElementById("employeeDetailDescription").textContent.trim();
  const tasks=[...document.querySelectorAll("#employeeDetailTasks li")].map(item=>item.textContent.trim()).filter(Boolean);
  if(!title)return;
- document.getElementById("employeeDetail").hidden=true;
+ closeEmployeeDetail();
  vissoRequestSource="other";
  route("marketplace");
  const field=document.getElementById("requestTask");
