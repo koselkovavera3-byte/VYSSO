@@ -755,9 +755,10 @@ function setSessionView(session){
  if(accountDataLoadTimer!==null){clearTimeout(accountDataLoadTimer);accountDataLoadTimer=null;}
  if(user){
   document.getElementById("accountEmail").textContent=user.email||"Аккаунт VISSO";
+  const scheduledAccessToken=vissoAccessToken;
   accountDataLoadTimer=setTimeout(()=>{
    accountDataLoadTimer=null;
-   if(!vissoAccessToken||!supabase.auth.getSession) return;
+   if(!scheduledAccessToken||vissoAccessToken!==scheduledAccessToken)return;
    Promise.allSettled([loadMyInquiries(),loadMyTeams(),loadAdminInquiries()]);
   },0);
  }else{
