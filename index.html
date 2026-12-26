@@ -835,7 +835,7 @@ async function loadAdminInquiries(){
    save.disabled=true;meta.textContent="Сохраняем статус…";
    const {data:updated,error:updateError}=await supabase.functions.invoke("visso-admin",{body:{action:"update_status",id:item.id,status:select.value}});
    if(updateError||!updated?.ok){meta.textContent=updated?.error||updateError?.message||"Не удалось обновить статус.";save.disabled=false;return;}
-   item.status=updated.inquiry.status;meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":"Сайт")+" · "+(statusNames[item.status]||item.status);save.disabled=false;
+   item.status=updated.inquiry.status;meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":item.source==="other"?"Другие разделы":"Сайт")+" · "+(statusNames[item.status]||item.status);save.disabled=false;
   });
   controls.append(select,save);card.append(heading,contact,task,meta,controls);list.append(card);
  }
@@ -853,7 +853,7 @@ async function loadMyInquiries(){
   const card=document.createElement("article");card.className="inquiry-item";
   const title=document.createElement("strong");title.textContent=item.task||"Запрос без описания";
   const status=document.createElement("p");status.textContent="Статус: "+(statusNames[item.status]||"Неизвестен");
-  const meta=document.createElement("div");meta.className="inquiry-meta";meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":"Сайт");
+  const meta=document.createElement("div");meta.className="inquiry-meta";meta.textContent=new Date(item.created_at).toLocaleString("ru-RU")+" · "+(item.source==="marketplace"?"Маркетплейс":item.source==="other"?"Другие разделы":"Сайт");
   card.append(title,status,meta);inquiryList.append(card);
  }
 }
