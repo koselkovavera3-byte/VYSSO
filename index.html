@@ -796,19 +796,27 @@ async function loadMyTeams(){
 }
 window.addEventListener("visso-team-save",async(event)=>{
  const detail=event.detail||{};
- const {data:sessionData}=await supabase.auth.getSession();
- if(!sessionData.session){document.getElementById("teamBuilderFeedback").textContent="Чтобы сохранять команды, войдите в аккаунт VISSO.";route("cabinet");return;}
- const action=detail.id?"update":"create";
- document.getElementById("teamBuilderSave").disabled=true;
- document.getElementById("teamBuilderFeedback").textContent="Сохраняем команду в вашем аккаунте…";
- const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action,id:detail.id||undefined,name:detail.name,employee_ids:detail.employee_ids,goal:detail.goal}});
- if(error||!data?.ok){
-  document.getElementById("teamBuilderFeedback").textContent=data?.error||error?.message||"Не удалось сохранить команду.";
-  document.getElementById("teamBuilderSave").disabled=false;return;
+ const saveButton=document.getElementById("teamBuilderSave");
+ saveButton.disabled=true;
+ teamBuilderFeedback.textContent="Проверяем вход и сохраняем команду…";
+ try{
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session){
+   teamBuilderFeedback.textContent="Чтобы сохранить команду, войдите в аккаунт VISSO. Ваш выбор не потерян.";
+   route("cabinet");return;
+  }
+  const action=detail.id?"update":"create";
+  const {data,error}=await supabase.functions.invoke("visso-teams",{body:{action,id:detail.id||undefined,name:detail.name,employee_ids:detail.employee_ids,goal:detail.goal}});
+  if(error||!data?.ok)throw new Error(data?.error||error?.message||"Не удалось сохранить команду. Попробуйте ещё раз.");
+  teamBuilderFeedback.textContent="Команда «"+data.team.name+"» сохранена в вашем личном кабинете.";
+  await loadMyTeams();
+  route("cabinet");
+ }catch(error){
+  teamBuilderFeedback.textContent=(error instanceof Error?error.message:"Не удалось сохранить команду.")+" Выбранный состав сохранён на экране — можно повторить попытку.";
+ }finally{
+  saveButton.disabled=teamBuilderSelected.size===0;
  }
- document.getElementById("teamBuilderFeedback").textContent="Команда «"+data.team.name+"» сохранена в вашем личном кабинете.";
- document.getElementById("teamBuilderSave").disabled=false;
- await loadMyTeams();route("cabinet");
 });
 async function loadAdminInquiries(){
  const panel=document.getElementById("adminInbox"), list=document.getElementById("adminInquiryList");
