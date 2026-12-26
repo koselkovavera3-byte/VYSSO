@@ -92,3 +92,16 @@ The intended production branch is `main`. The connected Vercel account has not e
 ## Visual direction
 
 Premium, clean and readable: cold blue, ice blue, silver accents and white surfaces; restrained glass effects; generous whitespace; consistent responsive behavior.
+
+
+## Owner inquiry inbox access
+
+The owner inbox is served by the `visso-admin` Edge Function. It returns inquiry contact details or changes inquiry status only after the server validates the caller's Supabase access token and confirms the trusted `app_metadata.role = "admin"` (or `app_metadata.roles` contains `"admin"`). Client-editable `user_metadata` is never used for authorization. The service-role key remains server-side.
+
+To grant the owner account access, an authorized project administrator must open Supabase Dashboard → Authentication → Users → select the verified owner account → edit **Raw App Meta Data** and set:
+
+```json
+{"role":"admin"}
+```
+
+Preserve any existing app metadata fields when editing. Do not put this role in User Metadata and do not let users set it from the website. After saving, the owner should sign out and sign back in so the new authorization claim is present. Until this trusted role is assigned, the inbox remains hidden and the endpoint rejects the account with 403.
