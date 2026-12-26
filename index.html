@@ -133,6 +133,11 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 
 /* Mobile navigation touch targets */
 @media(max-width:850px){.menu{min-width:44px;min-height:44px;display:grid;place-items:center}.mobile-panel a{min-height:44px;display:flex;align-items:center;padding:10px 0}}
+
+/* Mobile Safari: prevent automatic page zoom when focusing form controls */
+@media(max-width:650px){
+ input,textarea,select{font-size:16px!important}
+}
 </style>
 </head>
 <body>
