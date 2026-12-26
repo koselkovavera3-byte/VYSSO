@@ -45,6 +45,7 @@ Supabase stores inquiry and saved-team records. Browser code uses only the publi
 - Edge Function deployments and their server-side token-validation logic were inspected.
 - The latest `index.html` passed static JavaScript syntax checks; internal element references and section links were checked.
 - The employee catalogue contains 100 cards and 100 corresponding profiles.
+- The owner inbox UI and `visso-admin` request handlers are present in `index.html`; the deployed function's trusted `app_metadata` authorization check was inspected. Live owner authorization and status updates have not been tested in a browser.
 
 **Implemented but not yet verified end to end**
 - Real user sign-up, email confirmation, sign-in and password reset in a browser.
@@ -62,7 +63,8 @@ Do not advertise these as operational:
 - Execution of AI employee tasks, production LLM runtime, tool permissions and audit traces
 - Live third-party integrations (Telegram, Bitrix24, Yandex, amoCRM, VK, email, Sheets, API and webhooks)
 - Functional creative generation, editing, rendering, publishing and asset storage
-- Automated customer notifications and a production owner/admin inbox for managing incoming requests
+- Automated customer notifications
+- End-to-end owner/admin inbox verification: the inbox UI and `visso-admin` calls are implemented, and the Edge Function is deployed; trusted admin-role assignment and real browser authorization/status-update tests remain pending
 
 A catalogue card or integration description is not proof of a live connection.
 
