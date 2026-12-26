@@ -470,49 +470,7 @@ document.getElementById("packageRequest").addEventListener("click",()=>{
  if(feedback)feedback.textContent="Пакет выбран. Заполните имя и контакт, затем отправьте запрос.";
 });
 
-// VISSO custom AI team builder — selection is local until the user submits the inquiry.
-const teamBuilderSelected=new Set();
-const teamBuilderList=document.getElementById("teamBuilderList");
-const teamBuilderSearch=document.getElementById("teamBuilderSearch");
-const teamBuilderCount=document.getElementById("teamBuilderCount");
-const teamBuilderSummary=document.getElementById("teamBuilderSummary");
-const teamBuilderRequest=document.getElementById("teamBuilderRequest");
-const teamBuilderFeedback=document.getElementById("teamBuilderFeedback");
-function renderTeamBuilder(){
- const q=(teamBuilderSearch.value||"").trim().toLocaleLowerCase("ru");
- const cards=[...document.querySelectorAll(".employee-card")];
- teamBuilderList.replaceChildren();
- let visible=0;
- cards.forEach(card=>{
-  const id=card.dataset.employee,profile=employeeProfiles[id];
-  if(!profile)return;
-  const haystack=[card.dataset.search,profile.title,profile.category,profile.description,...profile.tasks].join(" ").toLocaleLowerCase("ru");
-  if(q&&!haystack.includes(q))return;
-  visible++;
-  const label=document.createElement("label");label.className="builder-option";
-  const input=document.createElement("input");input.type="checkbox";input.value=id;input.checked=teamBuilderSelected.has(id);
-  input.addEventListener("change",()=>{
-   if(input.checked)teamBuilderSelected.add(id);else teamBuilderSelected.delete(id);
-   updateTeamBuilderSummary();
-  });
-  const body=document.createElement("span");
-  const title=document.createElement("strong");title.textContent=profile.title;
-  const meta=document.createElement("small");meta.textContent=profile.category.replaceAll(" / "," · ");
-  body.append(title,meta);label.append(input,body);teamBuilderList.append(label);
- });
- if(!visible){const empty=document.createElement("div");empty.className="builder-list-empty";empty.textContent="Специалисты не найдены. Измените поисковый запрос.";teamBuilderList.append(empty);}
-}
-function updateTeamBuilderSummary(){
- const ids=[...teamBuilderSelected];
- teamBuilderCount.textContent="Выбрано: "+ids.length;
- teamBuilderRequest.disabled=ids.length===0;
- if(!ids.length){teamBuilderSummary.textContent="Пока никого не выбрали.";return;}
- const names=ids.map(id=>employeeProfiles[id]?.title).filter(Boolean);
- teamBuilderSummary.textContent=names.slice(0,5).join(" · ")+(names.length>5?" и ещё "+(names.length-5):"");
-}
-teamBuilderSearch.addEventListener("input",renderTeamBuilder);
-document.getElementById("teamBuilderClear").addEventListener("click",()=>{
- teamBuilderSelected.clear();renderTeamBuilder();updateTeamBuilderSummary();teamBuilderFeedback.textContent="Выбор очищен.";
+teamBuilderFeedback.textContent="Выбор очищен.";
 });
 teamBuilderRequest.addEventListener("click",()=>{
  const names=[...teamBuilderSelected].map(id=>employeeProfiles[id]?.title).filter(Boolean);
@@ -630,6 +588,52 @@ const employeeProfiles={
   realestatecontent:{category:"MARKETING · REAL ESTATE",title:"Контент-менеджер недвижимости",description:"Готовит описания объектов, тексты объявлений и контент для продвижения недвижимости.",tasks:["Готовить структурированные описания объектов на основе фактов","Адаптировать объявления под разные площадки и аудитории","Составлять контент-план продвижения объекта","Не придумывать характеристики, инфраструктуру и юридический статус объекта"]},
   customereducation:{category:"OPERATIONS · CUSTOMER EDUCATION",title:"Специалист по обучению клиентов",description:"Создаёт инструкции, FAQ и обучающие сценарии для пользователей продукта или сервиса.",tasks:["Проектировать FAQ, инструкции и пошаговые руководства","Объяснять функции продукта простым языком","Готовить сценарии вводного обучения и проверки понимания","Обновлять материалы только на основе подтверждённых изменений продукта"]}
 };
+
+// VISSO custom AI team builder — selection is local until the user submits the inquiry.
+const teamBuilderSelected=new Set();
+const teamBuilderList=document.getElementById("teamBuilderList");
+const teamBuilderSearch=document.getElementById("teamBuilderSearch");
+const teamBuilderCount=document.getElementById("teamBuilderCount");
+const teamBuilderSummary=document.getElementById("teamBuilderSummary");
+const teamBuilderRequest=document.getElementById("teamBuilderRequest");
+const teamBuilderFeedback=document.getElementById("teamBuilderFeedback");
+function renderTeamBuilder(){
+ const q=(teamBuilderSearch.value||"").trim().toLocaleLowerCase("ru");
+ const cards=[...document.querySelectorAll(".employee-card")];
+ teamBuilderList.replaceChildren();
+ let visible=0;
+ cards.forEach(card=>{
+  const id=card.dataset.employee,profile=employeeProfiles[id];
+  if(!profile)return;
+  const haystack=[card.dataset.search,profile.title,profile.category,profile.description,...profile.tasks].join(" ").toLocaleLowerCase("ru");
+  if(q&&!haystack.includes(q))return;
+  visible++;
+  const label=document.createElement("label");label.className="builder-option";
+  const input=document.createElement("input");input.type="checkbox";input.value=id;input.checked=teamBuilderSelected.has(id);
+  input.addEventListener("change",()=>{
+   if(input.checked)teamBuilderSelected.add(id);else teamBuilderSelected.delete(id);
+   updateTeamBuilderSummary();
+  });
+  const body=document.createElement("span");
+  const title=document.createElement("strong");title.textContent=profile.title;
+  const meta=document.createElement("small");meta.textContent=profile.category.replaceAll(" / "," · ");
+  body.append(title,meta);label.append(input,body);teamBuilderList.append(label);
+ });
+ if(!visible){const empty=document.createElement("div");empty.className="builder-list-empty";empty.textContent="Специалисты не найдены. Измените поисковый запрос.";teamBuilderList.append(empty);}
+}
+function updateTeamBuilderSummary(){
+ const ids=[...teamBuilderSelected];
+ teamBuilderCount.textContent="Выбрано: "+ids.length;
+ teamBuilderRequest.disabled=ids.length===0;
+ if(!ids.length){teamBuilderSummary.textContent="Пока никого не выбрали.";return;}
+ const names=ids.map(id=>employeeProfiles[id]?.title).filter(Boolean);
+ teamBuilderSummary.textContent=names.slice(0,5).join(" · ")+(names.length>5?" и ещё "+(names.length-5):"");
+}
+teamBuilderSearch.addEventListener("input",renderTeamBuilder);
+document.getElementById("teamBuilderClear").addEventListener("click",()=>{
+ teamBuilderSelected.clear();renderTeamBuilder();updateTeamBuilderSummary();
+
+
 let employeeFilter="all";
 function renderEmployees(){
  const q=(document.getElementById("employeeSearch")?.value||"").trim().toLocaleLowerCase("ru");
