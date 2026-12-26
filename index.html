@@ -645,8 +645,6 @@ document.getElementById("employeeRequest").addEventListener("click",()=>{
  const tasks=[...document.querySelectorAll("#employeeDetailTasks li")].map(item=>item.textContent.trim()).filter(Boolean);
  if(!title)return;
  closeEmployeeDetail();
- vissoRequestSource="other";
- route("marketplace");
  const field=document.getElementById("requestTask");
  if(field)field.value=[
   "Запрос на подключение AI-сотрудника VISSO: "+title+".",
@@ -656,8 +654,7 @@ document.getElementById("employeeRequest").addEventListener("click",()=>{
  ].filter(Boolean).join("\n\n");
  const feedback=document.getElementById("requestFeedback");
  if(feedback)feedback.textContent="Выбран сотрудник: "+title+". Заполните имя и контакт, затем отправьте заявку.";
- document.getElementById("requestForm").scrollIntoView({behavior:"smooth",block:"center"});
- document.getElementById("requestName").focus({preventScroll:true});
+ showRequestForm("other");
 });
 
 const services={
