@@ -133,7 +133,7 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 </style>
 </head>
 <body>
-<header class="top"><div class="shell nav"><a class="brand" href="#home" data-route="home">VISSO<small>DIGITAL BUSINESS PLATFORM</small></a><nav class="links"><a href="#marketplace" data-route="marketplace">Marketplace</a><a href="#employees" data-route="employees">AI Employees</a><a href="#studio" data-route="studio">Studio</a><a href="#integrations" data-route="integrations">Integrations</a></nav><div class="actions"><button class="btn login" data-route="cabinet">Войти</button><button class="btn primary" data-route="marketplace">Начать</button><button class="btn menu" id="menuBtn" aria-label="Открыть меню">☰</button><nav class="mobile-panel" id="mobileNav"><a href="#marketplace" data-route="marketplace">Marketplace</a><a href="#employees" data-route="employees">AI Employees</a><a href="#packages" data-route="packages">Packages</a><a href="#studio" data-route="studio">Studio</a><a href="#integrations" data-route="integrations">Integration Center</a><a href="#cabinet" data-route="cabinet">Personal Cabinet</a></nav></div></div></header>
+<header class="top"><div class="shell nav"><a class="brand" href="#home" data-route="home">VISSO<small>DIGITAL BUSINESS PLATFORM</small></a><nav class="links"><a href="#marketplace" data-route="marketplace">Marketplace</a><a href="#employees" data-route="employees">AI Employees</a><a href="#studio" data-route="studio">Studio</a><a href="#integrations" data-route="integrations">Integrations</a></nav><div class="actions"><button class="btn login" data-route="cabinet">Войти</button><button class="btn primary" data-route="marketplace">Начать</button><button class="btn menu" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">☰</button><nav class="mobile-panel" id="mobileNav"><a href="#marketplace" data-route="marketplace">Marketplace</a><a href="#employees" data-route="employees">AI Employees</a><a href="#packages" data-route="packages">Packages</a><a href="#studio" data-route="studio">Studio</a><a href="#integrations" data-route="integrations">Integration Center</a><a href="#cabinet" data-route="cabinet">Personal Cabinet</a></nav></div></div></header>
 <main class="shell">
 <section class="page active" id="home"><div class="hero"><div><div class="eyebrow"><i class="dot"></i> One platform. Many possibilities.</div><h1>Будущее бизнеса<br><span>начинается здесь.</span></h1><p class="lead">Откройте мир AI-сотрудников, цифровых решений и полезных интеграций. Выбирайте нужные инструменты, объединяйте возможности и создавайте новые перспективы для своего бизнеса вместе с VISSO.</p><div class="hero-buttons"><button class="btn primary" data-route="marketplace">Открыть платформу ↗</button><button class="btn" data-route="integrations">Изучить возможности</button></div></div><div class="visual hero-portrait-stage">
 <svg class="hero-portrait" viewBox="0 0 640 720" role="img" aria-label="Футуристичная AI-героиня VISSO с длинными распущенными волосами">
@@ -334,10 +334,10 @@ body{background:radial-gradient(ellipse at 82% 4%,#e0f0f9 0,transparent 36%),lin
 </main><footer class="shell footer"><span>© 2026 VISSO. Digital Business Platform.</span><span>Платформа в разработке · Функции обозначены честно</span></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-function route(id){const target=document.getElementById(id)||document.getElementById('home');pages.forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===target.id));document.getElementById('mobileNav').classList.remove('open');if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id);window.scrollTo({top:0,behavior:'smooth'});}
+function route(id){const target=document.getElementById(id)||document.getElementById('home');pages.forEach(p=>p.classList.toggle('active',p===target));document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===target.id));document.getElementById('mobileNav').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');document.getElementById('menuBtn').setAttribute('aria-label','Открыть меню');if(location.hash!=='#'+target.id)history.pushState(null,'','#'+target.id);window.scrollTo({top:0,behavior:'smooth'});}
 function showRequestForm(){const form=document.getElementById("requestForm");if(!form)return;form.scrollIntoView({behavior:"smooth",block:"center"});const name=document.getElementById("requestName");if(name)name.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-route]');if(el){e.preventDefault();route(el.dataset.route);}});
-document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileNav').classList.toggle('open'));
+document.getElementById('menuBtn').addEventListener('click',()=>{const nav=document.getElementById('mobileNav');const open=nav.classList.toggle('open');const button=document.getElementById('menuBtn');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');});
 window.addEventListener('popstate',()=>route(location.hash.slice(1)||'home'));
 
 
@@ -871,12 +871,22 @@ form.addEventListener("submit",async e=>{
 document.getElementById("forgotPassword").addEventListener("click",async()=>{
  const email=document.getElementById("authEmail").value.trim();
  if(!email){feedback.textContent="Сначала укажите email.";return;}
- feedback.textContent="Отправляем ссылку для восстановления…";
- const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/#cabinet"});
- feedback.textContent=error?error.message:"Если адрес зарегистрирован, письмо для восстановления отправлено.";
+ const button=document.getElementById("forgotPassword");
+ button.disabled=true;feedback.textContent="Отправляем ссылку для восстановления…";
+ try{
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/#cabinet"});
+  if(error)throw error;
+  feedback.textContent="Если адрес зарегистрирован, письмо для восстановления отправлено.";
+ }catch(error){feedback.textContent=error?.message||"Не удалось отправить письмо. Проверьте соединение и попробуйте ещё раз.";}
+ finally{button.disabled=false;}
 });
 document.getElementById("signOut").addEventListener("click",async()=>{
- const {error}=await supabase.auth.signOut();feedback.textContent=error?error.message:"Вы вышли из аккаунта.";
+ const button=document.getElementById("signOut");button.disabled=true;feedback.textContent="Выполняем выход…";
+ try{
+  const {error}=await supabase.auth.signOut();if(error)throw error;
+  feedback.textContent="Вы вышли из аккаунта.";
+ }catch(error){feedback.textContent=error?.message||"Не удалось выйти из аккаунта. Попробуйте ещё раз.";}
+ finally{button.disabled=false;}
 });
 supabase.auth.onAuthStateChange((_event,session)=>{
  if(_event==="PASSWORD_RECOVERY"){recoveryMode=true;route("cabinet");setSessionView(session);recoveryFeedback.textContent="Введите новый пароль для аккаунта VISSO.";return;}
