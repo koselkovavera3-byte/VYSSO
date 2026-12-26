@@ -764,6 +764,11 @@ function setSessionView(session){
  }else{
   inquiryList.replaceChildren();
   teamsList.replaceChildren();
+  const adminPanel=document.getElementById("adminInbox");
+  const adminList=document.getElementById("adminInquiryList");
+  if(adminPanel)adminPanel.hidden=true;
+  if(adminList)adminList.replaceChildren();
+  document.getElementById("accountEmail").textContent="";
  }
 }
 async function loadMyTeams(){
